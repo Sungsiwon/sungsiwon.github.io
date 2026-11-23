@@ -35,7 +35,7 @@ POSTS = [  # newest first
             "desc": "Most inspection and process AI sits outside the listed high-risk areas. HR uses, safety functions, and machines exported to the EU are another matter.",
             "summary": "Korea's AI Basic Act Article 2 (high-impact areas, AI business operators), Article 33 and Enforcement Decree Article 25 (confirmation within 30 days), the grace period of at least one year, and EU AI Act dates after the AI Omnibus (Annex III from 2 December 2027, Annex I including machinery from 2 August 2028). As of 23 November 2026; not legal advice."},
      "keywords": ["인공지능기본법", "AI기본법", "고영향AI", "EUAI법", "AI규제", "제조AI", "AI거버넌스", "기계류규정", "Korea AI Basic Act", "EU AI Act manufacturing"],
-     "channels": {}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224488802352"}},
     {"slug": "manufacturing-ai-kpi-oee", "date": "2026-11-19",
      "ko": {"title": "제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)",
             "desc": "제조 AI 도입 효과는 도입 전에 같은 정의로 재 둔 기준선과 비교해야 보입니다. ISO 22400 KPI 중 AI가 직접 바꾸는 지표(불량률·재작업률 등)와 종합 지표(OEE)를 짝짓는 법, OEE 계산 예시, FAQ 6문항.",
