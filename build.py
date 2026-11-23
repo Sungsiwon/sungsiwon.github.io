@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "ai-basic-act-high-impact-ai-manufacturing", "date": "2026-11-23",
+     "ko": {"title": "우리 공장 AI도 '고영향 AI'일까? 인공지능기본법·EU AI법으로 보는 제조업 체크포인트 (비교표 + FAQ 6문항)",
+            "desc": "품질 검사·공정 최적화 AI는 대부분 인공지능기본법 고영향 영역(제2조 제4호)에 직접 들어가지 않습니다. 다만 채용·인사 평가 AI, 사람 안전 관련 AI, EU로 수출하는 기계의 AI는 따로 따져 봐야 합니다. 공장 AI 유형별 한국·EU 비교표와 FAQ 6문항.",
+            "summary": "인공지능기본법 제2조(고영향 영역·사업자 정의)·제33조(고영향 확인)·시행령 제25조(30일 회신), 과기정통부 2026-01-21 발표(최소 1년 이상 규제 유예, 사람 개입 시 고영향 제외), NIA 가이드라인, EU AI법 일정(부속서 III 2027-12-02, 부속서 I 2028-08-02, AI 옴니버스 2026-07-27 발효). 2026-11-23 기준, 법률 자문 아님."},
+     "en": {"title": "Is Your Factory AI \"High-Impact\"? Korea's AI Basic Act and the EU AI Act, Read From the Shop Floor",
+            "desc": "Most inspection and process AI sits outside the listed high-risk areas. HR uses, safety functions, and machines exported to the EU are another matter.",
+            "summary": "Korea's AI Basic Act Article 2 (high-impact areas, AI business operators), Article 33 and Enforcement Decree Article 25 (confirmation within 30 days), the grace period of at least one year, and EU AI Act dates after the AI Omnibus (Annex III from 2 December 2027, Annex I including machinery from 2 August 2028). As of 23 November 2026; not legal advice."},
+     "keywords": ["인공지능기본법", "AI기본법", "고영향AI", "EUAI법", "AI규제", "제조AI", "AI거버넌스", "기계류규정", "Korea AI Basic Act", "EU AI Act manufacturing"],
+     "channels": {}},
     {"slug": "manufacturing-ai-kpi-oee", "date": "2026-11-19",
      "ko": {"title": "제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)",
             "desc": "제조 AI 도입 효과는 도입 전에 같은 정의로 재 둔 기준선과 비교해야 보입니다. ISO 22400 KPI 중 AI가 직접 바꾸는 지표(불량률·재작업률 등)와 종합 지표(OEE)를 짝짓는 법, OEE 계산 예시, FAQ 6문항.",
@@ -161,6 +170,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "ai-basic-act-high-impact-ai-manufacturing": [
+        "manufacturing-ai-kpi-oee", "ai-data-readiness-small-manufacturers",
+        "ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "manufacturing-data-space"],
     "manufacturing-ai-kpi-oee": [
         "ai-data-readiness-small-manufacturers", "ai-vision-inspection-criteria",
         "injection-molding-defect-ai", "ai-autonomous-manufacturing-vs-smart-factory-vs-mes"],
@@ -191,7 +203,7 @@ RELATED = {
 }
 CLUSTERS = [
     {"ko": "개념과 준비", "en": "Concepts and readiness",
-     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee"]},
+     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing"]},
     {"ko": "품질과 검사", "en": "Quality and inspection",
      "slugs": ["injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
     {"ko": "연결과 인프라", "en": "Connection and infrastructure",
