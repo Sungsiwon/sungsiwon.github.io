@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data</title><meta name="description" content="Process optimization AI rarely experiments on a live line. It learns a process model first, then searches for better settings on that model, and people still decide what gets applied.">
+<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/en/manufacturing-process-optimization-ai/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/manufacturing-process-optimization-ai/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/">
+<meta property="og:type" content="article"><meta property="og:title" content="What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data">
+<meta property="og:description" content="Process optimization AI rarely experiments on a live line. It learns a process model first, then searches for better settings on that model, and people still decide what gets applied."><meta property="og:url" content="https://sungsiwon.github.io/en/manufacturing-process-optimization-ai/">
+<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/manufacturing-process-optimization-ai.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/manufacturing-process-optimization-ai.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "성시원",
+   "alternateName": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-process-optimization-ai/#article",
+   "headline": "What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data",
+   "description": "Process optimization AI rarely experiments on a live line. It learns a process model first, then searches for better settings on that model, and people still decide what gets applied.",
+   "inLanguage": "en",
+   "datePublished": "2026-11-30",
+   "dateModified": "2026-11-18",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/manufacturing-process-optimization-ai.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/en/manufacturing-process-optimization-ai/",
+   "keywords": [
+    "공정최적화",
+    "제조AI",
+    "공정조건",
+    "레시피최적화",
+    "실험계획법",
+    "베이지안최적화",
+    "AI자율제조",
+    "process parameter optimization",
+    "manufacturing AI",
+    "design of experiments"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "성시원 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "translationOfWork": {
+    "@id": "https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/#article"
+   }
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-11-30"><meta property="article:modified_time" content="2026-11-18"></head><body><header class="site"><a href="/">Home · 성시원 제조 AI 아카이브</a><a href="/ko/manufacturing-process-optimization-ai/" hreflang="ko">한국어</a></header><main><article><h1>What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data</h1><div class="meta"><p>By <span>성시원 (sianism)</span> · Published <time datetime="2026-11-30">2026-11-30</time> · Updated <time datetime="2026-11-18">2026-11-18</time></p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p>한국어 원문: <a href="/ko/manufacturing-process-optimization-ai/" hreflang="ko">제조 공정 최적화 AI란? 공정 조건(레시피)을 데이터로 찾는 방법과 도입 순서 (비교표 + FAQ 6문항)</a></p></div><p><em>Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on a 2026 review paper, the NIST/SEMATECH statistics handbook, and Korean government releases; it does not represent my employer's official position.</em></p>
+<p><strong>Manufacturing process optimization AI learns the relationship between process settings, such as temperature, pressure, speed, and time, and quality outcomes. It then recommends settings that should give the quality you want.</strong> Most approaches work in two steps. First, build a process model that predicts quality from settings. Second, run an optimization algorithm on that model to find the best settings (Paranjape et al., 2026).</p>
+<p>Three terms to know first:</p>
+<ul>
+<li><strong>Process parameters</strong> are any measurable inputs that affect the output: temperature, raw material quality, wire feed rate, and so on. Some you can control. Some, like ambient temperature, you cannot.</li>
+<li><strong>Offline optimization</strong> sets good parameters before production starts. <strong>Online optimization</strong> keeps adjusting them during production as conditions change.</li>
+<li><strong>A process model</strong> is a stand-in for the real process that you can test safely. It can be a simulation or a predictive model trained on design-of-experiments (DoE) data or historical production data.</li>
+</ul>
+<p>[IMAGE: image.jpg — place here, directly below the list]<br />
+[Caption: When an expert's feel for the process becomes data, the path to better settings starts to show]</p>
+<h2>Why not experiment on the real line?</h2>
+<p>A comprehensive review published in June 2026 in <em>Management and Production Engineering Review</em> covers shaping, forming, machining, joining, finishing, and chemical processes. It notes that training optimization algorithms directly on live processes is generally avoided because of the risk of production halts and waste. Instead, teams train process models on DoE data, orthogonal experiments, or historical data, and validate optimization on those models.</p>
+<p>The same review found that online optimization, which adjusts parameters during production, accounts for only about 6–7% of the research focus. Fully automatic, real-time parameter control is still relatively rare even in the literature.</p>
+<h2>How it compares with design of experiments</h2>
+<p>The NIST/SEMATECH e-Handbook describes design of experiments as planning experiments efficiently. You deliberately change process variables and observe the effect, so the data supports valid, objective conclusions. DoE usually fits empirical models with first- and second-order terms.</p>
+<p>Process optimization AI does not replace DoE. It often uses DoE data. When many variables interact in complex ways, teams add machine learning process models. When each experiment is expensive, they may use Bayesian optimization. That method pairs a surrogate model with an acquisition function that picks the next point to test, balancing exploration and exploitation to reduce the number of costly runs (Kotthoff et al., 2021). Gaussian processes and random forests are common surrogate choices.</p>
+<p>A simple way to compare the options:</p>
+<ul>
+<li><strong>Expert experience</strong>: strong on context, but varies from person to person.</li>
+<li><strong>DoE</strong>: efficient and interpretable, but each experiment costs time and material.</li>
+<li><strong>AI optimization (offline)</strong>: handles many variables, but cannot be trusted outside the range of its training data.</li>
+<li><strong>AI optimization (online)</strong>: reacts to changing materials and conditions, but needs equipment integration, guardrails, and monitoring.</li>
+</ul>
+<h2>Should AI write settings straight to the machine?</h2>
+<p>Start with <strong>recommend → human review → apply</strong>. Before moving to automatic adjustment, put three things in place: allowed ranges with upper and lower limits, a way to roll back to the previous settings, and a log of every change.</p>
+<p>Experienced operators remain essential. They know which variables matter and how far each one can safely move. In June 2026, Korea's Ministry of Trade, Industry and Resources said it is converting master technicians' know-how into data through a supplementary-budget program. Its 2027 budget proposal, announced in November 2026, includes a 2027–2031 R&amp;D program on AI solutions that use tacit manufacturing knowledge.</p>
+<h2>Reuse across similar processes</h2>
+<p>The ministry's November 2026 "AI Factory" diffusion strategy points to reusing proven models in similar processes through fine-tuning. Its example: a temperature prediction model for a steel reheating furnace applied to another company's similar heat-treatment process.</p>
+<h2>Where to start</h2>
+<ol>
+<li>Pick one target, such as one defect type or one critical dimension.</li>
+<li>List the variables with your experienced operators. Separate controllable from uncontrollable ones, and write down safe ranges.</li>
+<li>Link setting records to inspection results by lot or part number.</li>
+<li>Validate the process model on a period not used for training.</li>
+<li>Trial recommended settings within limited ranges, after human review.</li>
+<li>Measure the effect against a baseline defined the same way.</li>
+</ol>
+<p>The full four-way comparison table and FAQ are in the original Korean post: <a href="https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/">https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/</a></p>
+<h2>Sources</h2>
+<ul>
+<li>Paranjape, Peterek, Schmitt, "Manufacturing Process Parameter Optimization: A Comprehensive Review and Research Directions," <em>Management and Production Engineering Review</em> 17(2), published 2026-06-30: <a href="https://doi.org/10.24425/mper.2026.1308">https://doi.org/10.24425/mper.2026.1308</a></li>
+<li>NIST/SEMATECH e-Handbook of Statistical Methods, "What is experimental design?": <a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm">https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm</a></li>
+<li>Kotthoff, Wahab, Johnson, "Bayesian Optimization in Materials Science: A Survey," arXiv:2108.00002 (2021): <a href="https://arxiv.org/abs/2108.00002">https://arxiv.org/abs/2108.00002</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), M.AX program launch (2026-06-23, Korean): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view">https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), AI Factory diffusion strategy (2026-11-03, Korean): <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787789">https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787789</a></li>
+</ul>
+<p><em>I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. Views are my own.</em></p></article><nav class="related"><h2>Related</h2><ul><li><a href="/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/">AI Autonomous Manufacturing vs Smart Factory vs MES: an FAQ (with Korea&#x27;s policy context)</a></li><li><a href="/en/ai-data-readiness-small-manufacturers/">Before AI, Get Your Data Ready: 5 Datasets Small Manufacturers Should Prepare (with Korea&#x27;s Policy Context)</a></li><li><a href="/en/injection-molding-defect-ai/">How AI Finds the Root Cause of Injection Molding Defects: Three Data Approaches and One Warning</a></li><li><a href="/en/manufacturing-ai-kpi-oee/">How to Measure the Impact of Manufacturing AI: OEE and ISO 22400 KPIs, With a Worked Example</a></li></ul></nav></main><footer><p>A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English.</p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>

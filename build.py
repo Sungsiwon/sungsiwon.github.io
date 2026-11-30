@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "manufacturing-process-optimization-ai", "date": "2026-11-30",
+     "ko": {"title": "제조 공정 최적화 AI란? 공정 조건(레시피)을 데이터로 찾는 방법과 도입 순서 (비교표 + FAQ 6문항)",
+            "desc": "제조 공정 최적화 AI는 공정 조건(온도·압력·속도·시간)과 품질의 관계를 데이터로 배워 좋은 조건을 추천합니다. 공정 모델→최적화 2단계, DOE·베이지안 최적화와 비교, 자동 반영 전 안전장치, 시작 6단계.",
+            "summary": "공정 최적화 AI의 정의와 2단계 구조(공정 모델·최적화), 숙련자 경험·DOE·오프라인·온라인 최적화 비교표, FAQ 6문항. Paranjape 외 2026(MPER) 리뷰, NIST 통계 핸드북, 베이지안 최적화 서베이, 산업통상부 2026-06-23·2026-11-03 발표 기준."},
+     "en": {"title": "What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data",
+            "desc": "Process optimization AI rarely experiments on a live line. It learns a process model first, then searches for better settings on that model, and people still decide what gets applied.",
+            "summary": "Two-step process optimization (process model, then optimizer), offline vs online optimization (online is only about 6–7% of research), how it relates to design of experiments and Bayesian optimization, guardrails before automatic control, and Korea's 2026 policy on reusing proven models."},
+     "keywords": ["공정최적화", "제조AI", "공정조건", "레시피최적화", "실험계획법", "베이지안최적화", "AI자율제조", "process parameter optimization", "manufacturing AI", "design of experiments"],
+     "channels": {}},
     {"slug": "ai-basic-act-high-impact-ai-manufacturing", "date": "2026-11-23",
      "ko": {"title": "우리 공장 AI도 '고영향 AI'일까? 인공지능기본법·EU AI법으로 보는 제조업 체크포인트 (비교표 + FAQ 6문항)",
             "desc": "품질 검사·공정 최적화 AI는 대부분 인공지능기본법 고영향 영역(제2조 제4호)에 직접 들어가지 않습니다. 다만 채용·인사 평가 AI, 사람 안전 관련 AI, EU로 수출하는 기계의 AI는 따로 따져 봐야 합니다. 공장 AI 유형별 한국·EU 비교표와 FAQ 6문항.",
@@ -170,6 +179,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "manufacturing-process-optimization-ai": [
+        "ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers",
+        "injection-molding-defect-ai", "manufacturing-ai-kpi-oee"],
     "ai-basic-act-high-impact-ai-manufacturing": [
         "manufacturing-ai-kpi-oee", "ai-data-readiness-small-manufacturers",
         "ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "manufacturing-data-space"],
@@ -203,7 +215,7 @@ RELATED = {
 }
 CLUSTERS = [
     {"ko": "개념과 준비", "en": "Concepts and readiness",
-     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing"]},
+     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing", "manufacturing-process-optimization-ai"]},
     {"ko": "품질과 검사", "en": "Quality and inspection",
      "slugs": ["injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
     {"ko": "연결과 인프라", "en": "Connection and infrastructure",
