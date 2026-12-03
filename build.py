@@ -36,6 +36,7 @@ POSTS = [  # newest first
             "summary": "Definition and four-step workflow of predictive quality, comparison with inspection, SPC control charts and virtual metrology (SEMI E133), why research rarely reaches production, and six steps to start."},
      "keywords": ["품질예측", "품질예측AI", "가상계측", "SPC", "관리도", "제조AI", "predictive quality", "virtual metrology", "statistical process control", "manufacturing AI"],
      "channels": {"naver": "https://blog.naver.com/sangza40/224502815140",
+                  "tistory": "https://sianism.tistory.com/entry/%ED%92%88%EC%A7%88-%EC%98%88%EC%B8%A1-AI-%EB%9C%BB%EA%B3%BC-%EC%9B%90%EB%A6%AC-SPC-%EA%B4%80%EB%A6%AC%EB%8F%84%C2%B7%EC%A0%84%EC%88%98%EA%B2%80%EC%82%AC%C2%B7%EA%B0%80%EC%83%81-%EA%B3%84%EC%B8%A1VM-%EC%B0%A8%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%99%80-%ED%98%84%EC%9E%A5-%EC%A0%81%EC%9A%A9-6%EB%8B%A8%EA%B3%84-%EC%A0%95%EB%A6%AC-2026",
                   "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7533805275838050304/",
                   "careerly": "https://careerly.co.kr/community?post=128074",
                   "brunch": "https://brunch.co.kr/@sianism/13",
