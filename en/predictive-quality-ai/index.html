@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is Predictive Quality AI? Knowing About Defects Before Inspection</title><meta name="description" content="Predictive quality estimates product quality from process data before anything is measured. How it differs from SPC and virtual metrology, and why it rarely replaces inspection.">
+<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/en/predictive-quality-ai/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/predictive-quality-ai/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/predictive-quality-ai/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/predictive-quality-ai/">
+<meta property="og:type" content="article"><meta property="og:title" content="What Is Predictive Quality AI? Knowing About Defects Before Inspection">
+<meta property="og:description" content="Predictive quality estimates product quality from process data before anything is measured. How it differs from SPC and virtual metrology, and why it rarely replaces inspection."><meta property="og:url" content="https://sungsiwon.github.io/en/predictive-quality-ai/">
+<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/predictive-quality-ai.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/predictive-quality-ai.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "성시원",
+   "alternateName": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/en/predictive-quality-ai/#article",
+   "headline": "What Is Predictive Quality AI? Knowing About Defects Before Inspection",
+   "description": "Predictive quality estimates product quality from process data before anything is measured. How it differs from SPC and virtual metrology, and why it rarely replaces inspection.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/predictive-quality-ai.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/en/predictive-quality-ai/",
+   "keywords": [
+    "품질예측",
+    "품질예측AI",
+    "가상계측",
+    "SPC",
+    "관리도",
+    "제조AI",
+    "predictive quality",
+    "virtual metrology",
+    "statistical process control",
+    "manufacturing AI"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "성시원 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "translationOfWork": {
+    "@id": "https://sungsiwon.github.io/ko/predictive-quality-ai/#article"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sungsiwon.github.io/en/predictive-quality-ai/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "We already use SPC control charts. Do we still need predictive quality AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They serve different purposes. According to the NIST/SEMATECH e-Handbook, a control chart monitors quality routinely with a center line and upper and lower control limits (UCL and LCL). When a point falls outside the limits, or shows a nonrandom pattern even within them, you look for the cause. In other words, SPC tells you whether a measured value looks unusual. Predictive quality AI estimates quality that has not been measured yet from combinations of many process variables. The rarer or later the measurement of a quality characteristic, the more useful AI becomes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is virtual metrology (VM)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It predicts metrology values from process data without actually measuring. The IRDS Virtual Metrology White Paper, written with NIST researchers, cites the SEMI E133 definition and describes VM as predicting post-process metrology variables from process and wafer state information, including upstream metrology and sensor data. The main benefits it lists are lower cost and cycle time, smarter (dynamic) sampling, support for run-to-run control, and prediction of values that cannot be measured directly or non-destructively."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What data are predictive quality models trained on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Process data (inputs) and quality measurements (labels), linked for the same product. Tercan and Meisen's review describes predictive quality in four steps: (1) define the process and target quality, (2) select and collect process and quality data, (3) train the model, and (4) use the estimates for decisions. The 81 publications it covered (2012–2021) mainly used numerical data such as settings and sensor values, and 83% of the studies that used real process data generated it through predefined experiments."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "There is so much research. Why is it hard to use on the shop floor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because of data and process change. The same review notes that many studies were developed and evaluated on small amounts of experimental data, often fewer than 100 data points, and stay at the stage of showing potential. When a process changes, for example when a new product is introduced, existing models fit less well, and transfer learning and continual learning are being studied as answers. In its conclusion, the review names the lack of approaches for robustly integrating and deploying solutions in real production as a challenge. So a first application is safer on products whose process changes little, with inspection kept in place in case predictions are wrong."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from vision inspection AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vision inspection looks at the finished result; predictive quality looks at the conditions that produce it. The two are used together, at different points. Vision inspection results become labels for predictive quality models, and products that the predictive model flags as at risk can be inspected more closely."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where should we start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick one quality characteristic that is slow or expensive to measure, and follow these steps. The starting order is as follows. 1. Pick one quality characteristic that is slow or expensive to measure, such as a destructive test done only on samples. 2. Link its results to the process settings and sensor data for the same lot or part number. 3. Define what the model should tell you that SPC and sampling do not. 4. Validate on a time period not used for training. 5. Run in parallel: keep inspection and record predicted and measured values side by side. 6. Once errors are stable, use predictions to adjust sampling or process settings. In June 2026, Korea's Ministry of Trade, Industry and Resources listed improved quality-prediction accuracy for heat exchangers among the results of its industrial AI solution program."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://sungsiwon.github.io/en/predictive-quality-ai/#howto",
+   "name": "Where should we start?",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Pick one quality characteristic that is slow or expensive to measure, such as a destructive test done only on samples."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Link its results to the process settings and sensor data for the same lot or part number."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Define what the model should tell you that SPC and sampling do not."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Validate on a time period not used for training."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Run in parallel: keep inspection and record predicted and measured values side by side."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Once errors are stable, use predictions to adjust sampling or process settings."
+    }
+   ],
+   "inLanguage": "en"
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-12-03"><meta property="article:modified_time" content="2026-12-03"></head><body><header class="site"><a href="/">Home · 성시원 제조 AI 아카이브</a><a href="/ko/predictive-quality-ai/" hreflang="ko">한국어</a></header><main><article><h1>What Is Predictive Quality AI? Knowing About Defects Before Inspection</h1><div class="meta"><p>By <span>성시원 (sianism)</span> · Published <time datetime="2026-12-03">2026-12-03</time></p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p>한국어 원문: <a href="/ko/predictive-quality-ai/" hreflang="ko">품질 예측 AI란? 검사 전에 불량을 미리 아는 방법: SPC·전수검사·가상 계측과 비교 (비교표 + FAQ 6문항)</a></p></div><p><em>Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on a 2022 systematic review, the NIST/SEMATECH statistics handbook, an IRDS white paper, and a Korean government release; it does not represent my employer's official position.</em></p>
+<p><strong>Predictive quality AI estimates product quality from process data, such as machine settings and sensor readings, before the product is inspected.</strong> A 2022 systematic review by Tercan and Meisen defines predictive quality as the data-driven estimation of product quality based on process data, used as a basis for quality decisions such as adjusting process parameters to avoid rejects. Inspection checks what has already been made. Predictive quality looks ahead at what is being made.</p>
+<p>Three terms to know first:</p>
+<ul>
+<li><strong>SPC (statistical process control)</strong> tracks a quality characteristic over time on a control chart. When a point falls outside the control limits, usually ±3 sigma, or shows a nonrandom pattern, you look for the cause.</li>
+<li><strong>Predictive quality AI</strong> learns the link between process data and measured quality, then estimates quality for parts that have not been measured.</li>
+<li><strong>Virtual metrology (VM)</strong> is the semiconductor industry's term, defined in the SEMI E133 standard, for predicting post-process metrology values from process and wafer state information.</li>
+</ul>
+<figure><img src="/assets/predictive-quality-ai.jpg" alt="A small robot points ahead at parts on a conveyor before they reach the inspection camera, while a smooth wavy line passes between two dashed lines above" width="1280" height="720" loading="lazy"><figcaption>Before a part reaches inspection, process data may already tell you how it turned out</figcaption></figure>
+
+<h2>Four ways to know your quality</h2>
+<ul>
+<li><strong>Full or sampling inspection</strong>: real measured values and clear to interpret, but costly and after the fact. Its results become the training labels for AI.</li>
+<li><strong>SPC control charts</strong>: simple, standardized, and the starting point for finding assignable causes. They watch values you have already measured, usually one or two variables at a time.</li>
+<li><strong>Predictive quality AI</strong>: estimates quality before measurement and gives a basis for adjusting settings. It is weak outside its training data and degrades when the process changes.</li>
+<li><strong>Virtual metrology</strong>: reduces metrology cost and cycle time and enables smarter sampling. It is a form of predictive quality, and its reliability needs ongoing management.</li>
+</ul>
+<p>According to the NIST/SEMATECH e-Handbook, a control chart has a center line and upper and lower control limits. Points outside the limits, or nonrandom patterns within them, signal that you should investigate. SPC tells you whether a measured value looks unusual. Predictive quality estimates a value you have not measured yet. The two work together.</p>
+<h2>What virtual metrology promises</h2>
+<p>The IRDS Virtual Metrology White Paper, published by NIST, cites the SEMI E133 definition: "prediction of post process metrology variables (either measurable or nonmeasurable) using process and wafer state information that could include upstream metrology and/or sensor data." It lists benefits including lower cost and cycle time, smarter dynamic sampling, support for run-to-run control, and prediction of values that are hard or impossible to measure directly.</p>
+<h2>Why research has not become routine practice</h2>
+<p>Tercan and Meisen reviewed 81 publications from 2012 to 2021. They describe a four-step workflow: define the process and target quality, select and collect process and quality data, train a machine learning model, and use the estimates for decisions. Cutting and joining processes made up half of the studies. Of the studies that used real process data, 83% generated it through predefined experiments, and many datasets had fewer than 100 data points.</p>
+<p>The review names three main challenges: sparse data, a lack of benchmark data, and few approaches for deploying robust solutions in real production. When processes change, for example with a new product, models trained on earlier data fit less well. The review points to transfer learning and continual learning as research directions.</p>
+<h2>FAQ</h2>
+<h3>Q1. We already use SPC control charts. Do we still need predictive quality AI?</h3>
+<p><strong>They serve different purposes.</strong> According to the NIST/SEMATECH e-Handbook, a control chart monitors quality routinely with a center line and upper and lower control limits (UCL and LCL). When a point falls outside the limits, or shows a nonrandom pattern even within them, you look for the cause. In other words, SPC tells you whether a measured value looks unusual. Predictive quality AI estimates quality that has not been measured yet from combinations of many process variables. The rarer or later the measurement of a quality characteristic, the more useful AI becomes.</p>
+<h3>Q2. What is virtual metrology (VM)?</h3>
+<p><strong>It predicts metrology values from process data without actually measuring.</strong> The IRDS Virtual Metrology White Paper, written with NIST researchers, cites the SEMI E133 definition and describes VM as predicting post-process metrology variables from process and wafer state information, including upstream metrology and sensor data. The main benefits it lists are lower cost and cycle time, smarter (dynamic) sampling, support for run-to-run control, and prediction of values that cannot be measured directly or non-destructively.</p>
+<h3>Q3. What data are predictive quality models trained on?</h3>
+<p><strong>Process data (inputs) and quality measurements (labels), linked for the same product.</strong> Tercan and Meisen's review describes predictive quality in four steps: (1) define the process and target quality, (2) select and collect process and quality data, (3) train the model, and (4) use the estimates for decisions. The 81 publications it covered (2012–2021) mainly used numerical data such as settings and sensor values, and 83% of the studies that used real process data generated it through predefined experiments.</p>
+<h3>Q4. There is so much research. Why is it hard to use on the shop floor?</h3>
+<p><strong>Because of data and process change.</strong> The same review notes that many studies were developed and evaluated on small amounts of experimental data, often fewer than 100 data points, and stay at the stage of showing potential. When a process changes, for example when a new product is introduced, existing models fit less well, and transfer learning and continual learning are being studied as answers. In its conclusion, the review names the lack of approaches for robustly integrating and deploying solutions in real production as a challenge. So a first application is safer on products whose process changes little, with inspection kept in place in case predictions are wrong.</p>
+<h3>Q5. How is it different from vision inspection AI?</h3>
+<p><strong>Vision inspection looks at the finished result; predictive quality looks at the conditions that produce it.</strong> The two are used together, at different points. Vision inspection results become labels for predictive quality models, and products that the predictive model flags as at risk can be inspected more closely.</p>
+<h3>Q6. Where should we start?</h3>
+<p><strong>Pick one quality characteristic that is slow or expensive to measure, and follow these steps.</strong> The starting order is as follows.</p>
+<ol>
+<li>Pick one quality characteristic that is slow or expensive to measure, such as a destructive test done only on samples.</li>
+<li>Link its results to the process settings and sensor data for the same lot or part number.</li>
+<li>Define what the model should tell you that SPC and sampling do not.</li>
+<li>Validate on a time period not used for training.</li>
+<li>Run in parallel: keep inspection and record predicted and measured values side by side.</li>
+<li>Once errors are stable, use predictions to adjust sampling or process settings.</li>
+</ol>
+<p>In June 2026, Korea's Ministry of Trade, Industry and Resources listed improved quality-prediction accuracy for heat exchangers among the results of its industrial AI solution program.</p>
+<h2>Sources</h2>
+<ul>
+<li>Tercan, Meisen, "Machine learning and deep learning based predictive quality in manufacturing: a systematic review," <em>Journal of Intelligent Manufacturing</em>, published online 2022-05-28 (open access): <a href="https://link.springer.com/article/10.1007/s10845-022-01963-8">https://link.springer.com/article/10.1007/s10845-022-01963-8</a></li>
+<li>NIST/SEMATECH e-Handbook of Statistical Methods, "What are Control Charts?": <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm">https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm</a></li>
+<li>Orji et al., "Virtual Metrology White Paper," International Roadmap for Devices and Systems (IRDS), 2018, NIST: <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=924090">https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=924090</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), M.AX program launch (2026-06-23, Korean): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view">https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view</a></li>
+</ul>
+<p><em>I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. Views are my own.</em></p></article><nav class="related"><h2>Related</h2><ul><li><a href="/en/injection-molding-defect-ai/">How AI Finds the Root Cause of Injection Molding Defects: Three Data Approaches and One Warning</a></li><li><a href="/en/ai-vision-inspection-criteria/">How to Choose an AI Visual Inspection System for Manufacturing: 7 Criteria That Matter More Than &quot;99% Accuracy&quot;</a></li><li><a href="/en/welding-quality-ai-data/">What Does Welding Quality AI Actually Look At? Current, Voltage, Sound, Light, and Cameras Explained</a></li><li><a href="/en/manufacturing-process-optimization-ai/">What Is Manufacturing Process Optimization AI? How Factories Find Better Settings With Data</a></li></ul></nav></main><footer><p>A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English.</p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>

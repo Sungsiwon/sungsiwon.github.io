@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "predictive-quality-ai", "date": "2026-12-03", "modified": "2026-12-03",
+     "ko": {"title": "품질 예측 AI란? 검사 전에 불량을 미리 아는 방법: SPC·전수검사·가상 계측과 비교 (비교표 + FAQ 6문항)",
+            "desc": "품질 예측 AI는 공정 데이터로 검사 전에 제품 품질을 추정합니다. SPC 관리도·검사·가상 계측(VM)과의 차이, 필요한 데이터, 현장 적용이 어려운 이유, 시작 6단계.",
+            "summary": "품질 예측 AI 정의와 4단계, 검사·SPC·품질 예측·가상 계측 비교표, FAQ 6문항. Tercan·Meisen 2022 리뷰, NIST 통계 핸드북, IRDS 가상 계측 백서, 산업통상부 2026-06-23 기준."},
+     "en": {"title": "What Is Predictive Quality AI? Knowing About Defects Before Inspection",
+            "desc": "Predictive quality estimates product quality from process data before anything is measured. How it differs from SPC and virtual metrology, and why it rarely replaces inspection.",
+            "summary": "Definition and four-step workflow of predictive quality, comparison with inspection, SPC control charts and virtual metrology (SEMI E133), why research rarely reaches production, and six steps to start."},
+     "keywords": ["품질예측", "품질예측AI", "가상계측", "SPC", "관리도", "제조AI", "predictive quality", "virtual metrology", "statistical process control", "manufacturing AI"],
+     "channels": {}},
     {"slug": "manufacturing-process-optimization-ai", "date": "2026-11-30",
      "ko": {"title": "제조 공정 최적화 AI란? 공정 조건(레시피)을 데이터로 찾는 방법과 도입 순서 (비교표 + FAQ 6문항)",
             "desc": "제조 공정 최적화 AI는 공정 조건(온도·압력·속도·시간)과 품질의 관계를 데이터로 배워 좋은 조건을 추천합니다. 공정 모델→최적화 2단계, DOE·베이지안 최적화와 비교, 자동 반영 전 안전장치, 시작 6단계.",
@@ -182,6 +191,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "predictive-quality-ai": [
+        "injection-molding-defect-ai", "ai-vision-inspection-criteria",
+        "welding-quality-ai-data", "manufacturing-process-optimization-ai"],
     "manufacturing-process-optimization-ai": [
         "ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers",
         "injection-molding-defect-ai", "manufacturing-ai-kpi-oee"],
@@ -220,7 +232,7 @@ CLUSTERS = [
     {"ko": "개념과 준비", "en": "Concepts and readiness",
      "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing", "manufacturing-process-optimization-ai"]},
     {"ko": "품질과 검사", "en": "Quality and inspection",
-     "slugs": ["injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
+     "slugs": ["predictive-quality-ai", "injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
     {"ko": "연결과 인프라", "en": "Connection and infrastructure",
      "slugs": ["manufacturing-digital-twin-checklist", "manufacturing-data-space"]},
 ]
