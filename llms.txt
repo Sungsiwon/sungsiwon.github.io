@@ -6,6 +6,8 @@ Each post exists in Korean (ko) and English (en); the Korean page is the origina
 
 ## Posts
 
+- [이차전지 공정에서 AI는 어디에 쓰일까? 전극·조립·화성 공정별 연구 현황과 빈틈 정리 (공정별 표 + FAQ 6문항)](https://sungsiwon.github.io/ko/battery-process-ai/) (2026-12-08, 한국어): 이차전지 셀 공정의 전극(배합·코팅·건조·압연)과 조립·화성 흐름, 공정별 AI 연구 비중 표, 데이터 출처(파일럿·코인셀), 연구가 적은 공정, 국내 산업 AI 지원, FAQ 6문항. Haghi 외 2023 매핑 연구, Chen 외 2025 압연 리뷰, 산업통상자원부 2025-05-28 발표 기준.
+- [Where Does AI Actually Help in Battery Cell Production? A Process-by-Process Look at the Research](https://sungsiwon.github.io/en/battery-process-ai/) (2026-12-08, English): Process chain of lithium-ion cell production, where machine learning research is concentrated, what the models predict, where the data comes from, under-studied steps, hybrid models for calendering, and an English FAQ.
 - [품질 예측 AI란? 검사 전에 불량을 미리 아는 방법: SPC·전수검사·가상 계측과 비교 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/predictive-quality-ai/) (2026-12-03, 한국어): 품질 예측 AI 정의와 4단계, 검사·SPC·품질 예측·가상 계측 비교표, FAQ 6문항. Tercan·Meisen 2022 리뷰, NIST 통계 핸드북, IRDS 가상 계측 백서, 산업통상부 2026-06-23 기준.
 - [What Is Predictive Quality AI? Knowing About Defects Before Inspection](https://sungsiwon.github.io/en/predictive-quality-ai/) (2026-12-03, English): Definition and four-step workflow of predictive quality, comparison with inspection, SPC control charts and virtual metrology (SEMI E133), why research rarely reaches production, and six steps to start.
 - [제조 공정 최적화 AI란? 공정 조건(레시피)을 데이터로 찾는 방법과 도입 순서 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-process-optimization-ai/) (2026-11-30, 한국어): 공정 최적화 AI의 정의와 2단계 구조(공정 모델·최적화), 숙련자 경험·DOE·오프라인·온라인 최적화 비교표, FAQ 6문항. Paranjape 외 2026(MPER) 리뷰, NIST 통계 핸드북, 베이지안 최적화 서베이, 산업통상부 2026-06-23·2026-11-03 발표 기준.

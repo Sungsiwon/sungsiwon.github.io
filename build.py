@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "battery-process-ai", "date": "2026-12-08", "modified": "2026-12-08",
+     "ko": {"title": "이차전지 공정에서 AI는 어디에 쓰일까? 전극·조립·화성 공정별 연구 현황과 빈틈 정리 (공정별 표 + FAQ 6문항)",
+            "desc": "이차전지 셀 공정 AI 연구 38편을 분석한 2023년 매핑 연구 기준으로, 연구는 전극 공정(코팅 39%)에 몰려 있고 건조(5%)·전해액 주입·화성은 빈틈입니다. 공정별 표와 FAQ 6문항.",
+            "summary": "이차전지 셀 공정의 전극(배합·코팅·건조·압연)과 조립·화성 흐름, 공정별 AI 연구 비중 표, 데이터 출처(파일럿·코인셀), 연구가 적은 공정, 국내 산업 AI 지원, FAQ 6문항. Haghi 외 2023 매핑 연구, Chen 외 2025 압연 리뷰, 산업통상자원부 2025-05-28 발표 기준."},
+     "en": {"title": "Where Does AI Actually Help in Battery Cell Production? A Process-by-Process Look at the Research",
+            "desc": "A 2023 mapping of 38 studies shows machine learning crowding around electrode coating, while drying, electrolyte filling and formation remain thin.",
+            "summary": "Process chain of lithium-ion cell production, where machine learning research is concentrated, what the models predict, where the data comes from, under-studied steps, hybrid models for calendering, and an English FAQ."},
+     "keywords": ["이차전지", "배터리공정", "리튬이온전지", "제조AI", "전극공정", "화성공정", "battery cell production", "lithium-ion battery manufacturing", "machine learning", "manufacturing AI"],
+     "channels": {"naver": "https://blog.naver.com/sangza40/224508044287"}},
     {"slug": "predictive-quality-ai", "date": "2026-12-03", "modified": "2026-12-03",
      "ko": {"title": "품질 예측 AI란? 검사 전에 불량을 미리 아는 방법: SPC·전수검사·가상 계측과 비교 (비교표 + FAQ 6문항)",
             "desc": "품질 예측 AI는 공정 데이터로 검사 전에 제품 품질을 추정합니다. SPC 관리도·검사·가상 계측(VM)과의 차이, 필요한 데이터, 현장 적용이 어려운 이유, 시작 6단계.",
@@ -196,6 +205,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "battery-process-ai": [
+        "predictive-quality-ai", "manufacturing-process-optimization-ai",
+        "ai-vision-inspection-criteria", "manufacturing-ai-kpi-oee"],
     "predictive-quality-ai": [
         "injection-molding-defect-ai", "ai-vision-inspection-criteria",
         "welding-quality-ai-data", "manufacturing-process-optimization-ai"],
@@ -237,7 +249,7 @@ CLUSTERS = [
     {"ko": "개념과 준비", "en": "Concepts and readiness",
      "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing", "manufacturing-process-optimization-ai"]},
     {"ko": "품질과 검사", "en": "Quality and inspection",
-     "slugs": ["predictive-quality-ai", "injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
+     "slugs": ["battery-process-ai", "predictive-quality-ai", "injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
     {"ko": "연결과 인프라", "en": "Connection and infrastructure",
      "slugs": ["manufacturing-digital-twin-checklist", "manufacturing-data-space"]},
 ]
