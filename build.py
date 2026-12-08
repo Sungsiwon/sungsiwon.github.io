@@ -37,6 +37,8 @@ POSTS = [  # newest first
      "keywords": ["AI에이전트", "제조AI에이전트", "에이전틱AI", "제조AI", "RPA", "MES", "AI agent manufacturing", "agentic AI", "ISA-95", "human-in-the-loop"],
      "channels": {"naver": "https://blog.naver.com/sangza40/224509365350",
                   "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7536183198389772288/",
+                  "careerly": "https://careerly.co.kr/community?post=128153",
+                  "brunch": "https://brunch.co.kr/@sianism/15",
                   "medium": "https://medium.com/@sangza40/what-can-ai-agents-actually-do-in-a-factory-agents-vs-chatbots-rpa-and-mes-f70e2c995788"}},
     {"slug": "battery-process-ai", "date": "2026-12-08", "modified": "2026-12-08",
      "ko": {"title": "이차전지 공정에서 AI는 어디에 쓰일까? 전극·조립·화성 공정별 연구 현황과 빈틈 정리 (공정별 표 + FAQ 6문항)",
