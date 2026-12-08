@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "manufacturing-ai-agent", "date": "2026-12-09", "modified": "2026-12-09",
+     "ko": {"title": "제조 AI 에이전트란? 챗봇·RPA·MES 자동화와 무엇이 다른가: 공장에서 맡길 수 있는 일과 아직 어려운 일 (비교표 + FAQ 6문항)",
+            "desc": "AI 에이전트는 목표를 받아 단계를 계획하고 도구를 호출해 행동합니다. 챗봇·RPA·MES와의 차이, 공장에서 맡기는 일, 설비 제어 위임의 한계, ISA-95 계층별 권한 설계, 2026 정부 에이전트 사업.",
+            "summary": "제조 AI 에이전트 정의, MES·RPA·챗봇·에이전트 비교표, FAQ 6문항, 시작 6단계. Ren 외 2025·2026, Zou 외 2025, ISA-95, 산업통상부 2026-03-12·2026-06-23 기준."},
+     "en": {"title": "What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES",
+            "desc": "AI agents plan steps and call tools instead of only answering. In manufacturing, today's demand is in planning and coordination work, and direct equipment control still calls for caution.",
+            "summary": "Definition of AI agents and agentic AI in manufacturing, comparison with MES, RPA and chatbots, Korea's 2026 agent programs, why physical constraints limit autonomy, and ISA-95-based permission design."},
+     "keywords": ["AI에이전트", "제조AI에이전트", "에이전틱AI", "제조AI", "RPA", "MES", "AI agent manufacturing", "agentic AI", "ISA-95", "human-in-the-loop"],
+     "channels": {"naver": "https://blog.naver.com/sangza40/224509365350"}},
     {"slug": "battery-process-ai", "date": "2026-12-08", "modified": "2026-12-08",
      "ko": {"title": "이차전지 공정에서 AI는 어디에 쓰일까? 전극·조립·화성 공정별 연구 현황과 빈틈 정리 (공정별 표 + FAQ 6문항)",
             "desc": "이차전지 셀 공정 AI 연구 38편을 분석한 2023년 매핑 연구 기준으로, 연구는 전극 공정(코팅 39%)에 몰려 있고 건조(5%)·전해액 주입·화성은 빈틈입니다. 공정별 표와 FAQ 6문항.",
@@ -209,6 +218,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "manufacturing-ai-agent": [
+        "manufacturing-llm-vs-general-llm", "manufacturing-digital-twin-checklist",
+        "ai-autonomous-manufacturing-vs-smart-factory-vs-mes"],
     "battery-process-ai": [
         "predictive-quality-ai", "manufacturing-process-optimization-ai",
         "ai-vision-inspection-criteria", "manufacturing-ai-kpi-oee"],
@@ -251,7 +263,7 @@ RELATED = {
 }
 CLUSTERS = [
     {"ko": "개념과 준비", "en": "Concepts and readiness",
-     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing", "manufacturing-process-optimization-ai"]},
+     "slugs": ["ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "ai-data-readiness-small-manufacturers", "manufacturing-llm-vs-general-llm", "manufacturing-ai-kpi-oee", "ai-basic-act-high-impact-ai-manufacturing", "manufacturing-process-optimization-ai", "manufacturing-ai-agent"]},
     {"ko": "품질과 검사", "en": "Quality and inspection",
      "slugs": ["battery-process-ai", "predictive-quality-ai", "injection-molding-defect-ai", "ai-vision-inspection-criteria", "welding-quality-ai-data"]},
     {"ko": "연결과 인프라", "en": "Connection and infrastructure",

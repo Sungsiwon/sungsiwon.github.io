@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES</title><meta name="description" content="AI agents plan steps and call tools instead of only answering. In manufacturing, today&#x27;s demand is in planning and coordination work, and direct equipment control still calls for caution.">
+<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/en/manufacturing-ai-agent/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/manufacturing-ai-agent/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/manufacturing-ai-agent/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/manufacturing-ai-agent/">
+<meta property="og:type" content="article"><meta property="og:title" content="What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES">
+<meta property="og:description" content="AI agents plan steps and call tools instead of only answering. In manufacturing, today&#x27;s demand is in planning and coordination work, and direct equipment control still calls for caution."><meta property="og:url" content="https://sungsiwon.github.io/en/manufacturing-ai-agent/">
+<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-agent.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-agent.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "성시원",
+   "alternateName": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-ai-agent/#article",
+   "headline": "What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES",
+   "description": "AI agents plan steps and call tools instead of only answering. In manufacturing, today's demand is in planning and coordination work, and direct equipment control still calls for caution.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/manufacturing-ai-agent.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/en/manufacturing-ai-agent/",
+   "keywords": [
+    "AI에이전트",
+    "제조AI에이전트",
+    "에이전틱AI",
+    "제조AI",
+    "RPA",
+    "MES",
+    "AI agent manufacturing",
+    "agentic AI",
+    "ISA-95",
+    "human-in-the-loop"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "성시원 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "translationOfWork": {
+    "@id": "https://sungsiwon.github.io/ko/manufacturing-ai-agent/#article"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-ai-agent/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What do AI agents actually do in factories?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For now, mostly planning, coordination and document work. Korea's Ministry of Trade, Industry and Resources said in June 2026 that its AI agent program develops and pilots agents in seven areas, including production planning, supply chain management, safety and environment, and product design, and that 10 of about 90 applicant companies were selected. In the same announcement, it listed production planning, business planning, marketing and delivery management as the areas companies asked for in a February demand survey. In other words, current demand is concentrated on judgment work \"between the office and the shop floor,\" rather than on directly operating machines."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is an AI agent different from a chatbot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whether it takes action. A chatbot answers \"Which orders are at risk of missing next week's delivery date?\" and stops there. An agent looks up orders, inventory and machine schedules, drafts a list of at-risk orders and a rescheduling proposal, and, once approved, goes on to notify the people in charge. That is why agents come with permission design: what they may look up, and what they may execute."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should an AI agent change machine settings directly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not at first. An October 2026 paper on industrial agentic AI (Ren L. et al.) concludes that dynamic environments, complex physical constraints and strict reliability requirements make it hard to deploy general-purpose agents in industrial settings as they are. A survey on human-agent collaboration (Zou et al.) likewise finds that fully autonomous agents carry risks of hallucination, complexity and safety, and that collaboration in which people add information, feedback and control improves performance, reliability and safety. Machine control is safest when it starts as \"proposal → human approval → apply.\""
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is needed to connect agents to MES and ERP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Define read and write permissions separately for each system level. The ISA-95 standard from the International Society of Automation (ISA) divides enterprise systems into business (Level 4, such as ERP), manufacturing operations (Level 3, such as MES) and control (Level 2 and below), and defines the information exchanged between them. When connecting an agent, first lay out in a table (1) which level's data it reads, (2) which level it writes to, and (3) who approves before it writes. Usually you start by reading Levels 4 and 3; writing to Level 2 (control) comes last."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are there government support programs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In 2026, three ministries all launched agent programs. According to a Ministry of Trade, Industry and Resources announcement on 2026-03-12, the trade and industry ministry (manufacturing agents for production planning, supply chain, inventory and more), the Ministry of Science and ICT (agentic AI) and the Ministry of SMEs and Startups (multi-agent systems for SMEs) issued a joint call for their AX programs. In January 2025, the trade and industry ministry had also included AI agents linked with digital twins among its \"10 tasks for spreading industrial AI.\" Calls change every year, so check the ministries' and agencies' notices directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where should our company start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with one repetitive \"look up, organize, report\" task. The starting order is as follows. 1. Pick one repetitive \"look up, organize, report\" task, such as listing at-risk orders or drafting a production plan. 2. Check that the systems and data it needs can be connected and are up to date. 3. Build a permission table: read, draft, or forbidden, system by system. 4. Put a human approval step and a log in front of every action. 5. Compare time spent and missed items against the current way, using the same baseline. 6. Catalogue error types, then expand to the next task. The original Korean post: https://blog.naver.com/sangza40/224509365350"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-ai-agent/#howto",
+   "name": "Where should our company start?",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Pick one repetitive \"look up, organize, report\" task, such as listing at-risk orders or drafting a production plan."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Check that the systems and data it needs can be connected and are up to date."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Build a permission table: read, draft, or forbidden, system by system."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Put a human approval step and a log in front of every action."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Compare time spent and missed items against the current way, using the same baseline."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Catalogue error types, then expand to the next task."
+    }
+   ],
+   "inLanguage": "en"
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-12-09"><meta property="article:modified_time" content="2026-12-09"></head><body><header class="site"><a href="/">Home · 성시원 제조 AI 아카이브</a><a href="/ko/manufacturing-ai-agent/" hreflang="ko">한국어</a></header><main><article><h1>What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES</h1><div class="meta"><p>By <span>성시원 (sianism)</span> · Published <time datetime="2026-12-09">2026-12-09</time></p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p>Also on: <a href="https://blog.naver.com/sangza40/224509365350" rel="noopener">Naver Blog</a></p><p>한국어 원문: <a href="/ko/manufacturing-ai-agent/" hreflang="ko">제조 AI 에이전트란? 챗봇·RPA·MES 자동화와 무엇이 다른가: 공장에서 맡길 수 있는 일과 아직 어려운 일 (비교표 + FAQ 6문항)</a></p></div><p><em>Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on recent research papers, the ISA-95 standard, and Korean government releases; it does not represent my employer's official position.</em></p>
+<p><strong>An AI agent is an AI system that takes a goal, works out the steps, and uses tools to act, not just answer.</strong> A 2025 concept review for manufacturing (Ren Y. et al.) describes AI agents as "autonomous systems designed to perceive, reason, and act within dynamic environments," and notes that their definitions, capability boundaries, and practical applications in smart manufacturing remain unclear. A chatbot gives you an answer. An agent tries to carry a task through several steps, such as drafting a production plan or checking delivery risk.</p>
+<p>Three terms to know first:</p>
+<ul>
+<li><strong>Chatbot</strong>: answers questions and summarizes documents. People take the action.</li>
+<li><strong>AI agent</strong>: plans multiple steps toward a goal and calls tools such as system queries or document drafting.</li>
+<li><strong>Agentic AI</strong>: in the same review, a concept emphasizing adaptability and goal-directed autonomy in dynamic, complex environments. The terminology is still settling.</li>
+</ul>
+<figure><img src="/assets/manufacturing-ai-agent.jpg" alt="A small robot holding a clipboard points at task tiles on a table while a manager beside it holds a green check button" width="1280" height="720" loading="lazy"><figcaption>The agent organizes the work; a person still presses the approve button</figcaption></figure>
+
+<h2>Agents compared with MES, RPA, and chatbots</h2>
+<ul>
+<li><strong>MES automation</strong> manages production execution (work orders, results, traceability) through predefined workflows. It is precise and traceable but slow to change.</li>
+<li><strong>RPA</strong> repeats fixed, rule-based screen tasks. It is fast for simple repetition but breaks when screens change.</li>
+<li><strong>Chatbots</strong> answer, summarize, and draft. They are easy to start with but can hallucinate, and they do not act.</li>
+<li><strong>AI agents</strong> go from goal to plan to tool calls to results. They are good at tying several systems together, but they add the risk of wrong <em>actions</em>, so permission design is essential.</li>
+</ul>
+<p>Agents do not replace MES. Existing systems such as MES and ERP become the tools an agent reads from and writes to.</p>
+<h2>What agents are being used for</h2>
+<p>In June 2026, Korea's Ministry of Trade, Industry and Resources said its AI agent program would develop and pilot agents in seven areas, including production planning, supply chain management, safety and environment, and product design. About 90 companies applied and 10 were selected. In the ministry's February demand survey, companies asked for agents in production planning, business planning, marketing, and delivery management. Current demand sits between the office and the shop floor, not in direct machine control.</p>
+<p>In March 2026, three Korean ministries issued a joint notice for their AI transformation programs. Each included agent work: manufacturing agents for production planning, supply chain, and inventory (Trade, Industry and Resources), agentic AI development (Science and ICT), and multi-agent systems for small businesses (SMEs and Startups).</p>
+<p><em>The company I work for has previously taken part in government-funded manufacturing AI programs. This post does not endorse any specific program or vendor.</em></p>
+<h2>Should an agent change machine settings?</h2>
+<p>Not at first. An October 2026 overview of industrial agentic AI (Ren L. et al.) notes that dynamic environments, complex physical constraints, and stringent reliability requirements hinder the direct deployment of general-purpose agents in smart manufacturing. A survey of human-agent collaboration (Zou et al., 2025) points out that fully autonomous LLM agents still face hallucination, difficulty with complex tasks, and safety risks. Adding human information, feedback, or control improves performance, reliability, and safety. Start with <strong>propose → human approval → apply</strong>.</p>
+<h2>Connecting agents to MES and ERP</h2>
+<p>The ISA-95 standard divides enterprise systems into business planning (Level 4, such as ERP), manufacturing operations (Level 3, such as MES), and control (Level 2 and below). Before connecting an agent, write down which levels it reads from, which it writes to, and who approves each write. Most teams should start with read access at Levels 4 and 3 and leave Level 2 writes for last.</p>
+<h2>FAQ</h2>
+<h3>Q1. What do AI agents actually do in factories?</h3>
+<p><strong>For now, mostly planning, coordination and document work.</strong> Korea's Ministry of Trade, Industry and Resources said in June 2026 that its AI agent program develops and pilots agents in seven areas, including production planning, supply chain management, safety and environment, and product design, and that 10 of about 90 applicant companies were selected. In the same announcement, it listed production planning, business planning, marketing and delivery management as the areas companies asked for in a February demand survey. In other words, current demand is concentrated on judgment work "between the office and the shop floor," rather than on directly operating machines.</p>
+<h3>Q2. How is an AI agent different from a chatbot?</h3>
+<p><strong>Whether it takes action.</strong> A chatbot answers "Which orders are at risk of missing next week's delivery date?" and stops there. An agent looks up orders, inventory and machine schedules, drafts a list of at-risk orders and a rescheduling proposal, and, once approved, goes on to notify the people in charge. That is why agents come with permission design: what they may look up, and what they may execute.</p>
+<h3>Q3. Should an AI agent change machine settings directly?</h3>
+<p><strong>Not at first.</strong> An October 2026 paper on industrial agentic AI (Ren L. et al.) concludes that dynamic environments, complex physical constraints and strict reliability requirements make it hard to deploy general-purpose agents in industrial settings as they are. A survey on human-agent collaboration (Zou et al.) likewise finds that fully autonomous agents carry risks of hallucination, complexity and safety, and that collaboration in which people add information, feedback and control improves performance, reliability and safety. Machine control is safest when it starts as "proposal → human approval → apply."</p>
+<h3>Q4. What is needed to connect agents to MES and ERP?</h3>
+<p><strong>Define read and write permissions separately for each system level.</strong> The ISA-95 standard from the International Society of Automation (ISA) divides enterprise systems into business (Level 4, such as ERP), manufacturing operations (Level 3, such as MES) and control (Level 2 and below), and defines the information exchanged between them. When connecting an agent, first lay out in a table (1) which level's data it reads, (2) which level it writes to, and (3) who approves before it writes. Usually you start by reading Levels 4 and 3; writing to Level 2 (control) comes last.</p>
+<h3>Q5. Are there government support programs?</h3>
+<p><strong>Yes. In 2026, three ministries all launched agent programs.</strong> According to a Ministry of Trade, Industry and Resources announcement on 2026-03-12, the trade and industry ministry (manufacturing agents for production planning, supply chain, inventory and more), the Ministry of Science and ICT (agentic AI) and the Ministry of SMEs and Startups (multi-agent systems for SMEs) issued a joint call for their AX programs. In January 2025, the trade and industry ministry had also included AI agents linked with digital twins among its "10 tasks for spreading industrial AI." Calls change every year, so check the ministries' and agencies' notices directly.</p>
+<h3>Q6. Where should our company start?</h3>
+<p><strong>Start with one repetitive "look up, organize, report" task.</strong> The starting order is as follows.</p>
+<ol>
+<li>Pick one repetitive "look up, organize, report" task, such as listing at-risk orders or drafting a production plan.</li>
+<li>Check that the systems and data it needs can be connected and are up to date.</li>
+<li>Build a permission table: read, draft, or forbidden, system by system.</li>
+<li>Put a human approval step and a log in front of every action.</li>
+<li>Compare time spent and missed items against the current way, using the same baseline.</li>
+<li>Catalogue error types, then expand to the next task.</li>
+</ol>
+<p>The original Korean post: <a href="https://blog.naver.com/sangza40/224509365350">https://blog.naver.com/sangza40/224509365350</a></p>
+<h2>Sources</h2>
+<ul>
+<li>Ren Y., Liu Y., Ji T., Xu X., "AI Agents and Agentic AI-Navigating a Plethora of Concepts for Future Manufacturing," arXiv:2507.01376 (2025-07-02): <a href="https://arxiv.org/abs/2507.01376">https://arxiv.org/abs/2507.01376</a></li>
+<li>Ren L. et al., "Industrial Agentic AI: LLM-Driven New-Generation Agents for Smart Manufacturing," arXiv:2610.26941 (2026-10-18): <a href="https://arxiv.org/abs/2610.26941">https://arxiv.org/abs/2610.26941</a></li>
+<li>Zou H. P. et al., "LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey," arXiv:2505.00753 (2025-05-01): <a href="https://arxiv.org/abs/2505.00753">https://arxiv.org/abs/2505.00753</a></li>
+<li>ISA, "ISA-95 Standard: Enterprise-Control System Integration": <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), joint AX program notice (2026-03-12, Korean): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171583/view">https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171583/view</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), M.AX program launch (2026-06-23, Korean): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view">https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171952/view</a></li>
+</ul>
+<p><em>I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. Views are my own.</em></p></article><nav class="related"><h2>Related</h2><ul><li><a href="/en/manufacturing-llm-vs-general-llm/">What Is a Manufacturing-Specific LLM? How It Differs from a General-Purpose LLM (and What Korea Is Building)</a></li><li><a href="/en/manufacturing-digital-twin-checklist/">A 10-Point Checklist Before You Build a Manufacturing Digital Twin (Based on ISO 23247 and NIST Guidance)</a></li><li><a href="/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/">AI Autonomous Manufacturing vs Smart Factory vs MES: an FAQ (with Korea&#x27;s policy context)</a></li></ul></nav></main><footer><p>A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English.</p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>
