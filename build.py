@@ -62,6 +62,7 @@ POSTS = [  # newest first
             "summary": "Two-step process optimization (process model, then optimizer), offline vs online optimization (online is only about 6–7% of research), how it relates to design of experiments and Bayesian optimization, guardrails before automatic control, and Korea's 2026 policy on reusing proven models."},
      "keywords": ["공정최적화", "제조AI", "공정조건", "레시피최적화", "실험계획법", "베이지안최적화", "AI자율제조", "process parameter optimization", "manufacturing AI", "design of experiments"],
      "channels": {"naver": "https://blog.naver.com/sangza40/224498600181",
+                  "tistory": "https://sianism.tistory.com/entry/%EA%B3%B5%EC%A0%95-%EC%B5%9C%EC%A0%81%ED%99%94-AI-%EB%9C%BB%EA%B3%BC-%EC%9B%90%EB%A6%AC-%EA%B3%B5%EC%A0%95-%EC%A1%B0%EA%B1%B4%EB%A0%88%EC%8B%9C%ED%94%BC%EC%9D%84-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A1%9C-%EC%B0%BE%EB%8A%94-2%EB%8B%A8%EA%B3%84-%EB%B0%A9%EB%B2%95-DOE%C2%B7%EB%B2%A0%EC%9D%B4%EC%A7%80%EC%95%88-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%B0%A8%EC%9D%B4%EC%99%80-%EB%8F%84%EC%9E%85-%EC%88%9C%EC%84%9C-%EC%A0%95%EB%A6%AC-2026",
                   "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533279669274525696/",
                   "brunch": "https://brunch.co.kr/@sianism/12",
                   "medium": "https://medium.com/@sangza40/what-is-manufacturing-process-optimization-ai-how-factories-find-better-settings-with-data-8ddfc28df01f"}},
