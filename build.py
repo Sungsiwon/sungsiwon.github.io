@@ -36,6 +36,7 @@ POSTS = [  # newest first
             "summary": "A scoping checklist, what drives PoC timelines, five cost buckets, why successful PoCs fail to reach production (integration, monitoring, updating, user trust), and Korea's 2026 policy on reusing proven models."},
      "keywords": ["제조AI", "PoC", "AI도입비용", "AI도입", "정부지원사업", "AI팩토리", "manufacturing AI PoC", "proof of concept", "ML deployment", "MLOps"],
      "channels": {"naver": "https://blog.naver.com/sangza40/224511459999",
+                  "tistory": "https://sianism.tistory.com/entry/%EC%A0%9C%EC%A1%B0-AI-PoC-%ED%95%98%EB%8A%94-%EB%B2%95-%EB%B2%94%EC%9C%84%C2%B7%EA%B8%B0%EA%B0%84%C2%B7%EB%B9%84%EC%9A%A9-%EC%9E%A1%EB%8A%94-%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8-PoC-%EC%9D%B4%ED%9B%84-%ED%99%95%EC%82%B0%EC%9D%B4-%EB%A7%89%ED%9E%88%EB%8A%94-%EC%9D%B4%EC%9C%A0-2026-%EC%A0%95%EB%B6%80-AX-%EC%A7%80%EC%9B%90-%EC%82%AC%EC%97%85-%ED%99%95%EC%9D%B8%EC%B2%98-%EC%A0%95%EB%A6%AC",
                   "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7536883258337370113/",
                   "medium": "https://medium.com/@sangza40/how-to-scope-a-manufacturing-ai-proof-of-concept-scope-timeline-and-cost-358dcab8119a",
                   "careerly": "https://careerly.co.kr/community?post=128190",
