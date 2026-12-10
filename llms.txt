@@ -6,6 +6,8 @@ Each post exists in Korean (ko) and English (en); the Korean page is the origina
 
 ## Posts
 
+- [제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/) (2026-12-10, 한국어): PoC 범위 체크리스트, 비용 다섯 덩어리, FAQ 6문항, 단계별 6단계. Paleyes 외 2022(ACM Computing Surveys), Tercan·Meisen 2022, 산업통상부 2026-11-03·2026-03-12 기준. 특정 업체 가격 미포함.
+- [How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost](https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/) (2026-12-10, English): A scoping checklist, what drives PoC timelines, five cost buckets, why successful PoCs fail to reach production (integration, monitoring, updating, user trust), and Korea's 2026 policy on reusing proven models.
 - [제조 AI 에이전트란? 챗봇·RPA·MES 자동화와 무엇이 다른가: 공장에서 맡길 수 있는 일과 아직 어려운 일 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-ai-agent/) (2026-12-09, 한국어): 제조 AI 에이전트 정의, MES·RPA·챗봇·에이전트 비교표, FAQ 6문항, 시작 6단계. Ren 외 2025·2026, Zou 외 2025, ISA-95, 산업통상부 2026-03-12·2026-06-23 기준.
 - [What Can AI Agents Actually Do in a Factory? Agents vs Chatbots, RPA, and MES](https://sungsiwon.github.io/en/manufacturing-ai-agent/) (2026-12-09, English): Definition of AI agents and agentic AI in manufacturing, comparison with MES, RPA and chatbots, Korea's 2026 agent programs, why physical constraints limit autonomy, and ISA-95-based permission design.
 - [이차전지 공정에서 AI는 어디에 쓰일까? 전극·조립·화성 공정별 연구 현황과 빈틈 정리 (공정별 표 + FAQ 6문항)](https://sungsiwon.github.io/ko/battery-process-ai/) (2026-12-08, 한국어): 이차전지 셀 공정의 전극(배합·코팅·건조·압연)과 조립·화성 흐름, 공정별 AI 연구 비중 표, 데이터 출처(파일럿·코인셀), 연구가 적은 공정, 국내 산업 AI 지원, FAQ 6문항. Haghi 외 2023 매핑 연구, Chen 외 2025 압연 리뷰, 산업통상자원부 2025-05-28 발표 기준.

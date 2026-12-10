@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "manufacturing-ai-poc-scope-cost", "date": "2026-12-10", "modified": "2026-12-10",
+     "ko": {"title": "제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)",
+            "desc": "제조 AI PoC는 라인·품목·문제·지표를 하나씩으로 좁히고, 기간은 새로 모을 데이터 양으로, 비용은 데이터·라벨링·모델·연동·운영 다섯 칸으로 봅니다. PoC 이후 확산이 막히는 이유와 정부 AX 사업 확인처.",
+            "summary": "PoC 범위 체크리스트, 비용 다섯 덩어리, FAQ 6문항, 단계별 6단계. Paleyes 외 2022(ACM Computing Surveys), Tercan·Meisen 2022, 산업통상부 2026-11-03·2026-03-12 기준. 특정 업체 가격 미포함."},
+     "en": {"title": "How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost",
+            "desc": "Keep the PoC small: one line, one problem, one metric. Plan from day one for what happens after it succeeds, because that is where most pilots stall.",
+            "summary": "A scoping checklist, what drives PoC timelines, five cost buckets, why successful PoCs fail to reach production (integration, monitoring, updating, user trust), and Korea's 2026 policy on reusing proven models."},
+     "keywords": ["제조AI", "PoC", "AI도입비용", "AI도입", "정부지원사업", "AI팩토리", "manufacturing AI PoC", "proof of concept", "ML deployment", "MLOps"],
+     "channels": {}},
     {"slug": "manufacturing-ai-agent", "date": "2026-12-09", "modified": "2026-12-09",
      "ko": {"title": "제조 AI 에이전트란? 챗봇·RPA·MES 자동화와 무엇이 다른가: 공장에서 맡길 수 있는 일과 아직 어려운 일 (비교표 + FAQ 6문항)",
             "desc": "AI 에이전트는 목표를 받아 단계를 계획하고 도구를 호출해 행동합니다. 챗봇·RPA·MES와의 차이, 공장에서 맡기는 일, 설비 제어 위임의 한계, ISA-95 계층별 권한 설계, 2026 정부 에이전트 사업.",
@@ -222,6 +231,9 @@ for _p in POSTS:
     _p.setdefault("modified", CONTENT_UPDATED)
 
 RELATED = {
+    "manufacturing-ai-poc-scope-cost": [
+        "ai-data-readiness-small-manufacturers", "ai-vision-inspection-criteria",
+        "ai-autonomous-manufacturing-vs-smart-factory-vs-mes", "manufacturing-data-space"],
     "manufacturing-ai-agent": [
         "manufacturing-llm-vs-general-llm", "manufacturing-digital-twin-checklist",
         "ai-autonomous-manufacturing-vs-smart-factory-vs-mes"],

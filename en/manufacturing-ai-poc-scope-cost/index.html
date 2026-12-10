@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost</title><meta name="description" content="Keep the PoC small: one line, one problem, one metric. Plan from day one for what happens after it succeeds, because that is where most pilots stall.">
+<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost">
+<meta property="og:description" content="Keep the PoC small: one line, one problem, one metric. Plan from day one for what happens after it succeeds, because that is where most pilots stall."><meta property="og:url" content="https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/">
+<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-poc-scope-cost.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-poc-scope-cost.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "성시원",
+   "alternateName": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/#article",
+   "headline": "How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost",
+   "description": "Keep the PoC small: one line, one problem, one metric. Plan from day one for what happens after it succeeds, because that is where most pilots stall.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/manufacturing-ai-poc-scope-cost.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/",
+   "keywords": [
+    "제조AI",
+    "PoC",
+    "AI도입비용",
+    "AI도입",
+    "정부지원사업",
+    "AI팩토리",
+    "manufacturing AI PoC",
+    "proof of concept",
+    "ML deployment",
+    "MLOps"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "성시원 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "translationOfWork": {
+    "@id": "https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/#article"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How should we scope a PoC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Narrow it to one problem that people judge today. The goal is to fill in the six items of the scoping checklist above before you start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it usually take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Before looking for a standard duration, check whether you need to collect new data. If outcome (label) data and process data are already linked and stored, the time goes mainly into cleaning and validation. If you need to collect new data, you need enough production time for defects to show up. A 2022 review of predictive quality (Tercan and Meisen) notes that many studies were developed on small experimental datasets, often fewer than 100 data points, and may not represent real processes well. If you cut data to cut time, the PoC results become hard to trust."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do successful PoCs fail to reach the actual line?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because deployment has its own challenges. A survey of machine learning deployment case studies (Paleyes et al., ACM Computing Surveys, 2022) finds problems at every stage, from data management and model learning to verification and deployment. Deployment-stage challenges include integration with existing systems, monitoring, and updating models as data changes. Cross-cutting issues include ethics, end users' trust, law and security. In manufacturing terms, decide from the PoC stage how results connect to the MES, whether shop-floor workers trust and use them, and who retrains the model when the process changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we need to buy a big platform from the start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not at the PoC stage. But even when you start with one problem, it helps to set up data storage and linking so the next problem can reuse it. In its AI factory expansion strategy announced in November 2026, Korea's Ministry of Trade, Industry and Resources said duplicate investment had occurred, with technology proven in one plant being redeveloped from scratch in another, and proposed reusing proven models by further training them for similar processes. A reusable data structure comes before a platform purchase."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do we find government support programs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check the ministries' and agencies' calls directly. In March 2026, the Ministry of Trade, Industry and Resources, the Ministry of Science and ICT and the Ministry of SMEs and Startups issued a joint call for 11 AX programs. Their release pointed applicants to the three ministries and to agencies including KIAT (Korea Institute for Advancement of Technology), KEIT (Korea Evaluation Institute of Industrial Technology), NIPA (National IT Industry Promotion Agency), NIA (National Information Society Agency) and the smart manufacturing innovation office (smart-factory.kr). In its November announcement, the trade and industry ministry also said it plans an \"M.AX prescription\" based on a diagnosis of each company's AX level, and a new return-on-investment (ROI) evaluation system. Calls change every year, so confirm eligibility and deadlines in the original notice. The company I work for has previously taken part in government-funded manufacturing AI programs. This post does not endorse any specific program or vendor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it look like step by step?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1. Choose one problem people judge today, and measure the current baseline. 2. Check whether outcome and process data are linked, and how much more you need. 3. Agree on the metric, target, validation period, and stop conditions. 4. Compare proposals across the five cost buckets plus internal staff time. 5. Run the PoC and evaluate on a period not used for training. 6. Before the pilot, confirm integration targets, the daily user, and who owns retraining. The original Korean post: {NAVER_URL}"
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-12-10"><meta property="article:modified_time" content="2026-12-10"></head><body><header class="site"><a href="/">Home · 성시원 제조 AI 아카이브</a><a href="/ko/manufacturing-ai-poc-scope-cost/" hreflang="ko">한국어</a></header><main><article><h1>How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost</h1><div class="meta"><p>By <span>성시원 (sianism)</span> · Published <time datetime="2026-12-10">2026-12-10</time></p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p>한국어 원문: <a href="/ko/manufacturing-ai-poc-scope-cost/" hreflang="ko">제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)</a></p></div><p><em>Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on research surveys and Korean government releases; it does not represent my employer's official position and does not discuss any vendor's pricing. The company I work for has previously taken part in government-funded manufacturing AI programs. This post does not endorse any specific program or vendor.</em></p>
+<p><strong>A manufacturing AI proof of concept (PoC) checks, at small scale, whether AI can solve one defined problem better than an agreed baseline using your own data.</strong> Keep the scope to one line, one product, one problem, and one metric. The timeline depends mostly on how much data you still need to collect. Cost is easier to compare when you split it into five parts: data, labeling, model, integration, and operation. Decide before you start how the PoC will move to the line if it succeeds.</p>
+<p>Three terms to know first:</p>
+<ul>
+<li><strong>PoC</strong>: confirms the technology works on your problem. The output is a decision basis.</li>
+<li><strong>Pilot</strong>: runs on a real line for a limited period and scope.</li>
+<li><strong>Scale-up</strong>: extends to other lines or plants. Korea's industrial policy now promotes reusing proven models in similar processes through fine-tuning.</li>
+</ul>
+<figure><img src="/assets/manufacturing-ai-poc-scope-cost.jpg" alt="A small robot measures a sprout with a ruler beside an hourglass and stepping stones leading to a machine" width="1280" height="720" loading="lazy"><figcaption>Measure small, then cross one stepping stone at a time</figcaption></figure>
+
+<h2>A scoping checklist</h2>
+<ul>
+<li><strong>Target</strong>: one line and one product, ideally where data already accumulates.</li>
+<li><strong>Problem</strong>: one defect type or decision that people make today, not "improve quality overall."</li>
+<li><strong>Metric</strong>: one or two, with a baseline measured the current way.</li>
+<li><strong>Data</strong>: existing records plus only the extra collection you need. Make sure outcomes (labels) link to process data.</li>
+<li><strong>Success criteria</strong>: target values, validation period, and stop conditions agreed in writing before the start.</li>
+<li><strong>Next step</strong>: name the systems to integrate with and the person who will use the result every day.</li>
+</ul>
+<h2>How long should it take?</h2>
+<p>There is no single answer. Look first at whether you need new data. If outcomes and process data are already linked, most of the time goes into cleaning and validation. If you must collect new data, you need enough production time for defects to actually show up. A 2022 systematic review of predictive quality (Tercan and Meisen) notes that many studies were built on small experimental datasets, often under 100 data points, which may not represent real production well. Cutting data to cut time makes the result harder to trust.</p>
+<h2>Five cost buckets</h2>
+<ol>
+<li>Data collection and cleaning: extracting records, fixing gaps and units, adding sensors only where needed.</li>
+<li>Labeling: people marking defects or causes. Reuse existing inspection records where possible.</li>
+<li>Model development and validation: train, then validate on a period not used for training.</li>
+<li>System integration: MES, equipment, and screens. Keep it minimal in the PoC, but fix the plan.</li>
+<li>Operation and retraining: monitoring, and retraining when the process changes.</li>
+</ol>
+<p>When comparing proposals, check that each bucket is covered. Also estimate your own staff time for interviews and label review.</p>
+<h2>Why successful PoCs fail to reach the line</h2>
+<p>A survey of machine learning deployment case studies (Paleyes, Urma, and Lawrence, <em>ACM Computing Surveys</em>, 2022) found challenges at every stage: data management, model learning, model verification, and model deployment. Deployment brings its own problems: integration, monitoring, and updating models as data changes. Ethics, end users' trust, law, and security cut across all stages. In a factory, that means deciding during the PoC how results reach the MES, who notices when predictions drift, and who retrains the model when materials or products change.</p>
+<p>Korea's Ministry of Trade, Industry and Resources made a similar diagnosis in November 2026. It noted duplicate investment, where a technology proven in one plant was redeveloped from scratch in another. It now promotes fine-tuning proven models for similar processes, plus a new return-on-investment evaluation system. The ministry reported that, across 38 best-practice cases among the 245 companies it supported, productivity rose 30.1% and defect rates fell 15.5%. These are best-case figures, so set your own targets against your own baseline.</p>
+<h2>FAQ</h2>
+<h3>Q1. How should we scope a PoC?</h3>
+<p><strong>Narrow it to one problem that people judge today.</strong> The goal is to fill in the six items of the scoping checklist above before you start.</p>
+<h3>Q2. How long does it usually take?</h3>
+<p><strong>Before looking for a standard duration, check whether you need to collect new data.</strong> If outcome (label) data and process data are already linked and stored, the time goes mainly into cleaning and validation. If you need to collect new data, you need enough production time for defects to show up. A 2022 review of predictive quality (Tercan and Meisen) notes that many studies were developed on small experimental datasets, often fewer than 100 data points, and may not represent real processes well. If you cut data to cut time, the PoC results become hard to trust.</p>
+<h3>Q3. Why do successful PoCs fail to reach the actual line?</h3>
+<p><strong>Because deployment has its own challenges.</strong> A survey of machine learning deployment case studies (Paleyes et al., <em>ACM Computing Surveys</em>, 2022) finds problems at every stage, from data management and model learning to verification and deployment. Deployment-stage challenges include integration with existing systems, monitoring, and updating models as data changes. Cross-cutting issues include ethics, end users' trust, law and security. In manufacturing terms, decide from the PoC stage how results connect to the MES, whether shop-floor workers trust and use them, and who retrains the model when the process changes.</p>
+<h3>Q4. Do we need to buy a big platform from the start?</h3>
+<p><strong>Not at the PoC stage.</strong> But even when you start with one problem, it helps to set up data storage and linking so the next problem can reuse it. In its AI factory expansion strategy announced in November 2026, Korea's Ministry of Trade, Industry and Resources said duplicate investment had occurred, with technology proven in one plant being redeveloped from scratch in another, and proposed reusing proven models by further training them for similar processes. A reusable data structure comes before a platform purchase.</p>
+<h3>Q5. How do we find government support programs?</h3>
+<p><strong>Check the ministries' and agencies' calls directly.</strong> In March 2026, the Ministry of Trade, Industry and Resources, the Ministry of Science and ICT and the Ministry of SMEs and Startups issued a joint call for 11 AX programs. Their release pointed applicants to the three ministries and to agencies including KIAT (Korea Institute for Advancement of Technology), KEIT (Korea Evaluation Institute of Industrial Technology), NIPA (National IT Industry Promotion Agency), NIA (National Information Society Agency) and the smart manufacturing innovation office (smart-factory.kr). In its November announcement, the trade and industry ministry also said it plans an "M.AX prescription" based on a diagnosis of each company's AX level, and a new return-on-investment (ROI) evaluation system. Calls change every year, so confirm eligibility and deadlines in the original notice.</p>
+<p><em>The company I work for has previously taken part in government-funded manufacturing AI programs. This post does not endorse any specific program or vendor.</em></p>
+<h3>Q6. What does it look like step by step?</h3>
+<ol>
+<li>Choose one problem people judge today, and measure the current baseline.</li>
+<li>Check whether outcome and process data are linked, and how much more you need.</li>
+<li>Agree on the metric, target, validation period, and stop conditions.</li>
+<li>Compare proposals across the five cost buckets plus internal staff time.</li>
+<li>Run the PoC and evaluate on a period not used for training.</li>
+<li>Before the pilot, confirm integration targets, the daily user, and who owns retraining.</li>
+</ol>
+<p>The original Korean post: {NAVER_URL}</p>
+<h2>Sources</h2>
+<ul>
+<li>Paleyes, Urma, Lawrence, "Challenges in Deploying Machine Learning: a Survey of Case Studies," <em>ACM Computing Surveys</em> (2022), doi:10.1145/3533378, arXiv:2011.09926: <a href="https://arxiv.org/abs/2011.09926">https://arxiv.org/abs/2011.09926</a></li>
+<li>Tercan, Meisen, "Machine learning and deep learning based predictive quality in manufacturing: a systematic review," <em>Journal of Intelligent Manufacturing</em>, published online 2022-05-28: <a href="https://link.springer.com/article/10.1007/s10845-022-01963-8">https://link.springer.com/article/10.1007/s10845-022-01963-8</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), AI Factory diffusion strategy (2026-11-03, Korean): <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787789">https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787789</a></li>
+<li>Ministry of Trade, Industry and Resources (Korea), joint AX program notice (2026-03-12, Korean): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171583/view">https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171583/view</a></li>
+</ul>
+<p><em>I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. Views are my own.</em></p></article><nav class="related"><h2>Related</h2><ul><li><a href="/en/ai-data-readiness-small-manufacturers/">Before AI, Get Your Data Ready: 5 Datasets Small Manufacturers Should Prepare (with Korea&#x27;s Policy Context)</a></li><li><a href="/en/ai-vision-inspection-criteria/">How to Choose an AI Visual Inspection System for Manufacturing: 7 Criteria That Matter More Than &quot;99% Accuracy&quot;</a></li><li><a href="/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/">AI Autonomous Manufacturing vs Smart Factory vs MES: an FAQ (with Korea&#x27;s policy context)</a></li><li><a href="/en/manufacturing-data-space/">What Is a Manufacturing Data Space? Gaia-X, Catena-X, Manufacturing-X, and Korea&#x27;s Version Explained</a></li></ul></nav></main><footer><p>A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English.</p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>
