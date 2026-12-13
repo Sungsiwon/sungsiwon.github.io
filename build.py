@@ -50,6 +50,7 @@ POSTS = [  # newest first
             "summary": "Definition of AI agents and agentic AI in manufacturing, comparison with MES, RPA and chatbots, Korea's 2026 agent programs, why physical constraints limit autonomy, and ISA-95-based permission design."},
      "keywords": ["AI에이전트", "제조AI에이전트", "에이전틱AI", "제조AI", "RPA", "MES", "AI agent manufacturing", "agentic AI", "ISA-95", "human-in-the-loop"],
      "channels": {"naver": "https://blog.naver.com/sangza40/224509365350",
+                  "tistory": "https://sianism.tistory.com/entry/%EC%A0%9C%EC%A1%B0-AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EB%9C%BB%EA%B3%BC-%ED%99%9C%EC%9A%A9-%EC%B1%97%EB%B4%87%C2%B7RPA%C2%B7MES-%EC%B0%A8%EC%9D%B4-%EA%B3%B5%EC%9E%A5%EC%97%90%EC%84%9C-%EB%A7%A1%EA%B8%B8-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%97%85%EB%AC%B4%EC%99%80-%EA%B6%8C%ED%95%9C-%EC%84%A4%EA%B3%84-2026-%EC%A0%95%EB%B6%80-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%82%AC%EC%97%85-%EC%A0%95%EB%A6%AC",
                   "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7536183198389772288/",
                   "careerly": "https://careerly.co.kr/community?post=128153",
                   "brunch": "https://brunch.co.kr/@sianism/15",
