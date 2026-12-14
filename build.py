@@ -35,7 +35,7 @@ POSTS = [  # newest first
             "desc": "Most old machines do not need replacing to produce data. They need connecting. How PLC integration, gateways, added sensors, OPC UA, and MQTT fit together.",
             "summary": "Three retrofitting routes (PLC changes, gateways, added sensors), OPC UA vs MQTT, connecting legacy serial and Modbus equipment, sharing machine data between MES and AI, and when edge computing helps."},
      "keywords": ["설비데이터수집", "OPCUA", "MQTT", "PLC", "엣지컴퓨팅", "리트로핏", "machine data collection", "OPC UA vs MQTT", "legacy machine retrofit", "industrial IoT"],
-     "channels": {}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224515937110"},
     {"slug": "manufacturing-ai-poc-scope-cost", "date": "2026-12-10", "modified": "2026-12-10",
      "ko": {"title": "제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)",
             "desc": "제조 AI PoC는 라인·품목·문제·지표를 하나씩으로 좁히고, 기간은 새로 모을 데이터 양으로, 비용은 데이터·라벨링·모델·연동·운영 다섯 칸으로 봅니다. PoC 이후 확산이 막히는 이유와 정부 AX 사업 확인처.",
