@@ -70,7 +70,7 @@ ISA-95 divides plant systems into business planning (Level 4, ERP), manufacturin
 
 Decide on edge computing last. NIST's Fog Computing Conceptual Model (SP 500-325, 2018) describes decentralizing analytics and management into the network when cloud-only IoT struggles with scale, heterogeneity, and latency.
 
-The original Korean post: {NAVER_URL}
+The original Korean post: https://blog.naver.com/sangza40/224515937110
 
 ## Sources
 - Alqoud, Schaefer, Milisavljevic-Syed, "Industry 4.0: a systematic review of legacy manufacturing system digital retrofitting," *Manufacturing Review* 9, 32 (2022), open access: https://mfr.edp-open.org/articles/mfreview/full_html/2022/01/mfreview220051/mfreview220051.html
