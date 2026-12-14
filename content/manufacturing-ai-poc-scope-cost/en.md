@@ -72,7 +72,7 @@ Korea's Ministry of Trade, Industry and Resources made a similar diagnosis in No
 5. Run the PoC and evaluate on a period not used for training.
 6. Before the pilot, confirm integration targets, the daily user, and who owns retraining.
 
-The original Korean post: {NAVER_URL}
+The original Korean post: https://blog.naver.com/sangza40/224511459999
 
 ## Sources
 - Paleyes, Urma, Lawrence, "Challenges in Deploying Machine Learning: a Survey of Case Studies," *ACM Computing Surveys* (2022), doi:10.1145/3533378, arXiv:2011.09926: https://arxiv.org/abs/2011.09926
