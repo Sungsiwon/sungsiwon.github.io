@@ -1,0 +1,283 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)</title><meta name="description" content="설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.">
+<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/ko/factory-machine-data-collection/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/factory-machine-data-collection/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/factory-machine-data-collection/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/factory-machine-data-collection/">
+<meta property="og:type" content="article"><meta property="og:title" content="공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)">
+<meta property="og:description" content="설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계."><meta property="og:url" content="https://sungsiwon.github.io/ko/factory-machine-data-collection/">
+<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/factory-machine-data-collection.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/factory-machine-data-collection.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "성시원",
+   "alternateName": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/ko/factory-machine-data-collection/#article",
+   "headline": "공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)",
+   "description": "설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.",
+   "inLanguage": "ko",
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-11-18",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/factory-machine-data-collection.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/ko/factory-machine-data-collection/",
+   "keywords": [
+    "설비데이터수집",
+    "OPCUA",
+    "MQTT",
+    "PLC",
+    "엣지컴퓨팅",
+    "리트로핏",
+    "machine data collection",
+    "OPC UA vs MQTT",
+    "legacy machine retrofit",
+    "industrial IoT"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "성시원 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "workTranslation": {
+    "@id": "https://sungsiwon.github.io/en/factory-machine-data-collection/#article"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sungsiwon.github.io/ko/factory-machine-data-collection/#faq",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "공장 설비 데이터는 어떻게 수집하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "설비 연식과 통신 기능에 따라 길이 갈립니다. Alqoud 외(2022, Manufacturing Review) 리뷰는 리트로핏 방식을 세 가지로 나눕니다. ① 기존 시스템과 연결하지 않는 '스타터 키트'형 ② PLC 소프트웨어를 바꿔 연결하는 방식(검토 논문의 25%, 게이트웨이 없이 직접 연결하지만 최신 설비에 적합하고 위험할 수 있다고 평가) ③ 하드웨어(게이트웨이 등)를 더해 현장 운영기술(OT)과 IT를 통합하는 방식입니다. 어떤 데이터를 모을지는 AI 도입 전 준비할 데이터 5가지에서 먼저 정하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "OPC UA는 무엇인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "산업 현장의 데이터를 '의미와 함께' 안전하게 주고받기 위한 국제 표준입니다. OPC Foundation에 따르면 OPC UA는 2008년 발표된 플랫폼 독립적 서비스 지향 구조로, 작은 마이크로컨트롤러부터 클라우드까지 동작하고, 암호화·인증·감사 같은 보안 기능과 정보 모델링을 갖췄습니다. 국제 표준 IEC 62541 시리즈로도 발행되며, 개요 문서(IEC 62541-1)는 2025-12-19 정식 국제 표준판이 나왔습니다. 센서·제어기부터 MES·ERP까지 모든 산업 계층에 적용하도록 설계됐습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "OPC UA와 MQTT는 무엇이 다른가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OPC UA는 '무엇을'(데이터의 의미), MQTT는 '어떻게 가볍게 보낼지'(전송)에 강점이 있습니다. MQTT 5.0 표준은 MQTT를 가볍고, 개방적이며, 단순해 구현이 쉬운 클라이언트-서버 발행/구독 전송 프로토콜로 정의하고, 코드 크기나 대역폭이 제한된 M2M·IoT 환경에 적합하다고 설명합니다. OPC UA도 클라이언트-서버 방식 외에 발행/구독(PubSub) 방식을 지원합니다. 설비 값의 이름·단위·구조를 표준으로 맞추는 일이 중요하다면 OPC UA 정보 모델을, 많은 장치의 값을 가볍게 모으는 일이 중요하다면 MQTT를 먼저 검토하는 식으로 역할을 나눠 보세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "20년 된 설비에서도 데이터를 뽑을 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "대부분 가능합니다. 다만 '어떤 통신 포트가 있는가'부터 확인해야 합니다. 같은 리뷰는 오래된 설비가 RS-422/RS-485, Modbus, PROFIBUS 같은 시리얼 기반 통신을 여전히 많이 쓰며, 이 방식들이 IoT 프로토콜과 호환되지 않아 어댑터·게이트웨이 수요가 크다고 설명합니다. 리트로핏 연구에서 가장 많이 쓴 기존 통신은 Modbus(39%)였고, 게이트웨이는 연결·프로토콜 변환과 때로는 엣지 처리까지 맡았습니다. 통신 포트가 아예 없다면 품질에 중요한 값(온도·압력 등)만 골라 센서를 덧붙이는 방법이 있습니다. 한편 리뷰에서 보안 통신을 다룬 연구는 12%에 그쳤습니다. 연결할수록 접근 권한·암호화 설정을 같이 챙겨야 합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PLC 데이터를 MES와 AI에 같이 쓰려면 어떻게 연결하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "'한 번 모아서 여러 곳에 나눠 주는' 구조가 좋습니다. 국제 표준 ISA-95는 공장 시스템을 경영(레벨 4, ERP)·생산 운영(레벨 3, MES)·감시·제어(레벨 2 이하)로 나눕니다. 설비 데이터를 MES와 AI가 각각 따로 가져가면 같은 값이 다른 이름·단위로 쌓이기 쉽습니다. 수집 지점에서 값의 이름·단위·시간 기준을 한 번 정하고 나눠 주세요. 중소벤처기업부도 2026년 10월 「중소제조 피지컬 AI 확산 전략」에서 제조데이터 표준화·관계 구조화로 서로 다른 장비와 시스템 간 상호운용성을 높이겠다고 밝혔습니다. 시스템 계층 개념은 AI 자율제조·스마트팩토리·MES 차이 FAQ, 데이터를 회사 밖과 안전하게 나누는 방법은 제조 데이터 스페이스 글에 정리했습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 순서로 시작하면 좋을까요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1. 목적 정하기: 어떤 품질·공정 문제를 위해 모으는지 하나로(→ 품질 예측 AI 글) 2. 설비 목록 만들기: 설비별 연식, 제어기, 통신 포트(이더넷·시리얼 등), 지금 볼 수 있는 값 3. 값 고르기: 목적에 필요한 값만, 이름·단위·수집 주기를 표로 4. 연결 방식 정하기: 설비별로 PLC 직접 / 게이트웨이 / 센서 추가 중 선택 5. 시간·제품 기준 맞추기: 설비 시각을 동기화하고 로트·제품 번호와 이을 방법 정하기 6. 보안·권한 점검 후 확대: 읽기 전용 연결부터, 접근 권한·암호화 설정 확인 후 다른 설비로 엣지 처리가 필요한지는 마지막에 판단해도 늦지 않습니다. 미국 국립표준기술연구소(NIST) 포그 컴퓨팅 개념 모델(SP 500-325, 2018)은 클라우드 중심 IoT가 대규모·이질성·높은 지연 문제를 겪을 때, 분석과 관리를 네트워크 안쪽(현장 가까이)으로 분산하는 방식을 해법으로 설명합니다. 모은 데이터를 가상 모델로 잇는 다음 단계는 제조 디지털 트윈 체크리스트를 참고하세요."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-12-14"><meta property="article:modified_time" content="2026-11-18"></head><body><header class="site"><a href="/">홈 · 성시원 제조 AI 아카이브</a><a href="/en/factory-machine-data-collection/" hreflang="en">English</a></header><main><article><h1>공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)</h1><div class="meta"><p>글쓴이 <span>성시원 (sianism)</span> · 게시일 <time datetime="2026-12-14">2026-12-14</time> · 수정일 <time datetime="2026-11-18">2026-11-18</time></p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p>English version: <a href="/en/factory-machine-data-collection/" hreflang="en">How Do You Collect Data From Factory Machines? PLC, OPC UA, MQTT, and Legacy Equipment</a></p></div><blockquote>
+<p>※ 저는 2020년 설립된 제조 AI 기업 인터엑스(INTERX)에서 서비스기획을 담당하는 책임연구원입니다. 이 글은 국제 표준·논문·정부 자료 등 공개 자료를 바탕으로 개인적으로 정리한 내용이며, 회사 공식 입장과는 다를 수 있습니다. 특정 장비·솔루션 제품은 다루지 않습니다.</p>
+</blockquote>
+<p><strong>공장 설비 데이터는 보통 세 가지 길로 모읍니다. ① 설비 제어기(PLC)의 프로그램을 바꿔 직접 내보내거나 ② 게이트웨이를 붙여 옛 통신 방식을 OPC UA·MQTT 같은 표준 방식으로 바꾸거나 ③ 설비가 내보내지 않는 값은 센서를 덧붙여 재는 방법입니다.</strong> 2022년 레거시 설비 '디지털 리트로핏' 체계적 리뷰(Alqoud 외, 32편 분석)는 연구의 88%가 게이트웨이를 핵심 하드웨어로 썼다고 정리합니다. 오래된 설비라도 대부분은 '바꾸기'보다 '잇기'로 시작할 수 있다는 뜻입니다.</p>
+<p>먼저 알아 둘 세 가지입니다.</p>
+<ul>
+<li><strong>PLC</strong> = 설비를 제어하는 산업용 컴퓨터. 공정 설정값·상태값의 1차 출처</li>
+<li><strong>OPC UA</strong> = 국제 표준(IEC 62541)으로 정의된 산업용 정보 교환 방식. 값뿐 아니라 '이 값이 무엇인지'(정보 모델)까지 함께 전달</li>
+<li><strong>MQTT</strong> = OASIS 국제 표준의 가벼운 발행/구독(publish/subscribe) 메시지 방식. 대역폭이 작거나 장치가 작은 환경에 적합</li>
+</ul>
+<figure><img src="/assets/factory-machine-data-collection.jpg" alt="작은 로봇이 오래된 설비와 새 설비의 케이블을 작은 연결 상자에 꽂고, 상자에서 점선이 구름과 서버 선반으로 올라가는 그림" width="1280" height="720" loading="lazy"><figcaption>오래된 설비와 새 설비를 하나의 길로 잇는 것에서 데이터 수집이 시작됩니다</figcaption></figure>
+
+<h2>한눈에 비교: 설비 데이터를 모으는 다섯 가지 방법</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>무엇을 하나</th>
+<th>장점</th>
+<th>주의할 점</th>
+<th>어울리는 경우</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수기·엑셀 기록</td>
+<td>작업일지·점검표 입력</td>
+<td>바로 시작</td>
+<td>지연·누락, 제품 단위 연결 어려움</td>
+<td>데이터 수집 전 현황 파악</td>
+</tr>
+<tr>
+<td>PLC 프로그램 수정</td>
+<td>제어기에서 직접 값을 내보냄</td>
+<td>추가 장비 적음</td>
+<td>제어 프로그램 변경 위험, 비교적 최신 설비에 적합</td>
+<td>통신 기능이 있는 설비</td>
+</tr>
+<tr>
+<td>게이트웨이(프로토콜 변환)</td>
+<td>옛 통신(시리얼·Modbus 등) → OPC UA·MQTT</td>
+<td>오래된 설비도 연결</td>
+<td>장비 추가·설정 관리</td>
+<td>다양한 연식이 섞인 라인</td>
+</tr>
+<tr>
+<td>센서 덧붙이기(리트로핏)</td>
+<td>온도·압력·전류 등 새로 측정</td>
+<td>설비가 안 주는 값 확보</td>
+<td>설치 위치·교정 필요</td>
+<td>품질에 중요한 값이 비어 있을 때</td>
+</tr>
+<tr>
+<td>엣지 처리</td>
+<td>현장 가까이에서 정리·요약 후 전송</td>
+<td>지연·전송량 감소</td>
+<td>현장 장비 운영 부담</td>
+<td>데이터가 많거나 빠른 판단이 필요할 때</td>
+</tr>
+</tbody>
+</table></div>
+<p>※ 표는 아래 출처를 바탕으로 한 개인 정리입니다. 실제 라인은 대개 여러 방법을 섞어 씁니다.</p>
+<h2>OPC UA와 MQTT, 무엇이 다른가</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>OPC UA</th>
+<th>MQTT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>표준</td>
+<td>IEC 62541 (OPC Foundation, 2008 발표)</td>
+<td>OASIS 표준 (MQTT 5.0, 2019-03-07)</td>
+</tr>
+<tr>
+<td>핵심</td>
+<td>정보 모델: 값의 의미·구조·단위를 함께 표현</td>
+<td>가벼운 발행/구독 메시지 전송</td>
+</tr>
+<tr>
+<td>통신 방식</td>
+<td>클라이언트-서버 + 발행/구독(PubSub)</td>
+<td>브로커를 통한 발행/구독</td>
+</tr>
+<tr>
+<td>보안</td>
+<td>암호화·서명·인증서 인증·감사 기록을 규격에 포함</td>
+<td>전송 계층 보안 등 구성에 따라 적용</td>
+</tr>
+<tr>
+<td>비유</td>
+<td>'라벨이 붙은 정리함'</td>
+<td>'가벼운 택배망'</td>
+</tr>
+</tbody>
+</table></div>
+<p>※ 둘은 경쟁 관계라기보다 역할이 다릅니다. 리트로핏 리뷰에서 통신 방식을 밝힌 연구 중 75%가 OPC 계열, 25%가 MQTT를 썼습니다(중복 포함).</p>
+<h2>자주 묻는 질문 (FAQ)</h2>
+<h3>Q1. 공장 설비 데이터는 어떻게 수집하나요?</h3>
+<p><strong>설비 연식과 통신 기능에 따라 길이 갈립니다.</strong> Alqoud 외(2022, Manufacturing Review) 리뷰는 리트로핏 방식을 세 가지로 나눕니다. ① 기존 시스템과 연결하지 않는 '스타터 키트'형 ② PLC 소프트웨어를 바꿔 연결하는 방식(검토 논문의 25%, 게이트웨이 없이 직접 연결하지만 최신 설비에 적합하고 위험할 수 있다고 평가) ③ 하드웨어(게이트웨이 등)를 더해 현장 운영기술(OT)과 IT를 통합하는 방식입니다. 어떤 데이터를 모을지는 <a href="https://blog.naver.com/sangza40/224451245938">AI 도입 전 준비할 데이터 5가지</a>에서 먼저 정하세요.</p>
+<h3>Q2. OPC UA는 무엇인가요?</h3>
+<p><strong>산업 현장의 데이터를 '의미와 함께' 안전하게 주고받기 위한 국제 표준입니다.</strong> OPC Foundation에 따르면 OPC UA는 2008년 발표된 플랫폼 독립적 서비스 지향 구조로, 작은 마이크로컨트롤러부터 클라우드까지 동작하고, 암호화·인증·감사 같은 보안 기능과 정보 모델링을 갖췄습니다. 국제 표준 IEC 62541 시리즈로도 발행되며, 개요 문서(IEC 62541-1)는 2025-12-19 정식 국제 표준판이 나왔습니다. 센서·제어기부터 MES·ERP까지 모든 산업 계층에 적용하도록 설계됐습니다.</p>
+<h3>Q3. OPC UA와 MQTT는 무엇이 다른가요?</h3>
+<p><strong>OPC UA는 '무엇을'(데이터의 의미), MQTT는 '어떻게 가볍게 보낼지'(전송)에 강점이 있습니다.</strong> MQTT 5.0 표준은 MQTT를 가볍고, 개방적이며, 단순해 구현이 쉬운 클라이언트-서버 발행/구독 전송 프로토콜로 정의하고, 코드 크기나 대역폭이 제한된 M2M·IoT 환경에 적합하다고 설명합니다. OPC UA도 클라이언트-서버 방식 외에 발행/구독(PubSub) 방식을 지원합니다. 설비 값의 이름·단위·구조를 표준으로 맞추는 일이 중요하다면 OPC UA 정보 모델을, 많은 장치의 값을 가볍게 모으는 일이 중요하다면 MQTT를 먼저 검토하는 식으로 역할을 나눠 보세요.</p>
+<h3>Q4. 20년 된 설비에서도 데이터를 뽑을 수 있나요?</h3>
+<p><strong>대부분 가능합니다. 다만 '어떤 통신 포트가 있는가'부터 확인해야 합니다.</strong> 같은 리뷰는 오래된 설비가 RS-422/RS-485, Modbus, PROFIBUS 같은 시리얼 기반 통신을 여전히 많이 쓰며, 이 방식들이 IoT 프로토콜과 호환되지 않아 어댑터·게이트웨이 수요가 크다고 설명합니다. 리트로핏 연구에서 가장 많이 쓴 기존 통신은 Modbus(39%)였고, 게이트웨이는 연결·프로토콜 변환과 때로는 엣지 처리까지 맡았습니다. 통신 포트가 아예 없다면 품질에 중요한 값(온도·압력 등)만 골라 센서를 덧붙이는 방법이 있습니다. 한편 리뷰에서 보안 통신을 다룬 연구는 12%에 그쳤습니다. 연결할수록 접근 권한·암호화 설정을 같이 챙겨야 합니다.</p>
+<h3>Q5. PLC 데이터를 MES와 AI에 같이 쓰려면 어떻게 연결하나요?</h3>
+<p><strong>'한 번 모아서 여러 곳에 나눠 주는' 구조가 좋습니다.</strong> 국제 표준 ISA-95는 공장 시스템을 경영(레벨 4, ERP)·생산 운영(레벨 3, MES)·감시·제어(레벨 2 이하)로 나눕니다. 설비 데이터를 MES와 AI가 각각 따로 가져가면 같은 값이 다른 이름·단위로 쌓이기 쉽습니다. 수집 지점에서 값의 이름·단위·시간 기준을 한 번 정하고 나눠 주세요. 중소벤처기업부도 2026년 10월 「중소제조 피지컬 AI 확산 전략」에서 제조데이터 표준화·관계 구조화로 서로 다른 장비와 시스템 간 상호운용성을 높이겠다고 밝혔습니다. 시스템 계층 개념은 <a href="https://blog.naver.com/sangza40/224448962411">AI 자율제조·스마트팩토리·MES 차이 FAQ</a>, 데이터를 회사 밖과 안전하게 나누는 방법은 <a href="https://blog.naver.com/sangza40/224479615638">제조 데이터 스페이스 글</a>에 정리했습니다.</p>
+<h3>Q6. 어떤 순서로 시작하면 좋을까요?</h3>
+<ol>
+<li><strong>목적 정하기</strong>: 어떤 품질·공정 문제를 위해 모으는지 하나로(→ <a href="https://blog.naver.com/sangza40/224502815140">품질 예측 AI 글</a>)</li>
+<li><strong>설비 목록 만들기</strong>: 설비별 연식, 제어기, 통신 포트(이더넷·시리얼 등), 지금 볼 수 있는 값</li>
+<li><strong>값 고르기</strong>: 목적에 필요한 값만, 이름·단위·수집 주기를 표로</li>
+<li><strong>연결 방식 정하기</strong>: 설비별로 PLC 직접 / 게이트웨이 / 센서 추가 중 선택</li>
+<li><strong>시간·제품 기준 맞추기</strong>: 설비 시각을 동기화하고 로트·제품 번호와 이을 방법 정하기</li>
+<li><strong>보안·권한 점검 후 확대</strong>: 읽기 전용 연결부터, 접근 권한·암호화 설정 확인 후 다른 설비로</li>
+</ol>
+<p>엣지 처리가 필요한지는 마지막에 판단해도 늦지 않습니다. 미국 국립표준기술연구소(NIST) 포그 컴퓨팅 개념 모델(SP 500-325, 2018)은 클라우드 중심 IoT가 대규모·이질성·높은 지연 문제를 겪을 때, 분석과 관리를 네트워크 안쪽(현장 가까이)으로 분산하는 방식을 해법으로 설명합니다. 모은 데이터를 가상 모델로 잇는 다음 단계는 <a href="https://blog.naver.com/sangza40/224466960587">제조 디지털 트윈 체크리스트</a>를 참고하세요.</p>
+<h2>함께 읽기</h2>
+<ul>
+<li>AI 도입 전 준비할 데이터 5가지: <a href="https://blog.naver.com/sangza40/224451245938">https://blog.naver.com/sangza40/224451245938</a></li>
+<li>제조 디지털 트윈 도입 체크리스트: <a href="https://blog.naver.com/sangza40/224466960587">https://blog.naver.com/sangza40/224466960587</a></li>
+<li>제조 데이터 스페이스란?: <a href="https://blog.naver.com/sangza40/224479615638">https://blog.naver.com/sangza40/224479615638</a></li>
+<li>품질 예측 AI란?: <a href="https://blog.naver.com/sangza40/224502815140">https://blog.naver.com/sangza40/224502815140</a></li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li>Alqoud A., Schaefer D., Milisavljevic-Syed J., 「Industry 4.0: a systematic review of legacy manufacturing system digital retrofitting」, Manufacturing Review 9, 32 (2022, 2022-10-12 게재 승인, 오픈 액세스): <a href="https://mfr.edp-open.org/articles/mfreview/full_html/2022/01/mfreview220051/mfreview220051.html">https://mfr.edp-open.org/articles/mfreview/full_html/2022/01/mfreview220051/mfreview220051.html</a></li>
+<li>OPC Foundation, 「Unified Architecture」: <a href="https://opcfoundation.org/about/opc-technologies/opc-ua/">https://opcfoundation.org/about/opc-technologies/opc-ua/</a></li>
+<li>IEC, 「IEC 62541-1:2025 OPC unified architecture - Part 1: Overview and concepts」(2025-12-19): <a href="https://webstore.iec.ch/en/publication/81513">https://webstore.iec.ch/en/publication/81513</a></li>
+<li>OASIS, 「MQTT Version 5.0」 OASIS Standard (2019-03-07): <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html">https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html</a></li>
+<li>NIST, 「Fog Computing Conceptual Model」 SP 500-325 (2018-03): <a href="https://csrc.nist.gov/pubs/sp/500/325/final">https://csrc.nist.gov/pubs/sp/500/325/final</a></li>
+<li>ISA, 「ISA-95 Standard」: <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard</a></li>
+<li>중소벤처기업부, 「중소제조 피지컬 AI 확산 전략」 보도자료(2026-10-29): <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1072107&amp;cbIdx=86">https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1072107&amp;cbIdx=86</a></li>
+</ul>
+<p><em>필자는 인터엑스에서 서비스기획을 담당하는 책임연구원이며, 이 글은 공개 자료에 기반한 개인 정리입니다.</em></p></article></main><footer><p>성시원(sianism)이 개인적으로 운영하는 제조 AI 지식 아카이브입니다. 회사 사이트나 언론 매체가 아니며, 각 글의 한국어·영어 원문을 모아 둡니다.</p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>

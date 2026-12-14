@@ -27,6 +27,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "factory-machine-data-collection", "date": "2026-12-14",
+     "ko": {"title": "공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)",
+            "desc": "설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.",
+            "summary": "설비 데이터 수집 5가지 방법 비교표, OPC UA·MQTT 비교표, FAQ 6문항. 리트로핏 체계적 리뷰(2022), IEC 62541, OASIS MQTT 5.0, NIST SP 500-325, ISA-95, 중기부 2026-10-29 기준."},
+     "en": {"title": "How Do You Collect Data From Factory Machines? PLC, OPC UA, MQTT, and Legacy Equipment",
+            "desc": "Most old machines do not need replacing to produce data. They need connecting. How PLC integration, gateways, added sensors, OPC UA, and MQTT fit together.",
+            "summary": "Three retrofitting routes (PLC changes, gateways, added sensors), OPC UA vs MQTT, connecting legacy serial and Modbus equipment, sharing machine data between MES and AI, and when edge computing helps."},
+     "keywords": ["설비데이터수집", "OPCUA", "MQTT", "PLC", "엣지컴퓨팅", "리트로핏", "machine data collection", "OPC UA vs MQTT", "legacy machine retrofit", "industrial IoT"],
+     "channels": {}},
     {"slug": "manufacturing-ai-poc-scope-cost", "date": "2026-12-10", "modified": "2026-12-10",
      "ko": {"title": "제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)",
             "desc": "제조 AI PoC는 라인·품목·문제·지표를 하나씩으로 좁히고, 기간은 새로 모을 데이터 양으로, 비용은 데이터·라벨링·모델·연동·운영 다섯 칸으로 봅니다. PoC 이후 확산이 막히는 이유와 정부 AX 사업 확인처.",

@@ -6,6 +6,8 @@ Each post exists in Korean (ko) and English (en); the Korean page is the origina
 
 ## Posts
 
+- [공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/factory-machine-data-collection/) (2026-12-14, 한국어): 설비 데이터 수집 5가지 방법 비교표, OPC UA·MQTT 비교표, FAQ 6문항. 리트로핏 체계적 리뷰(2022), IEC 62541, OASIS MQTT 5.0, NIST SP 500-325, ISA-95, 중기부 2026-10-29 기준.
+- [How Do You Collect Data From Factory Machines? PLC, OPC UA, MQTT, and Legacy Equipment](https://sungsiwon.github.io/en/factory-machine-data-collection/) (2026-12-14, English): Three retrofitting routes (PLC changes, gateways, added sensors), OPC UA vs MQTT, connecting legacy serial and Modbus equipment, sharing machine data between MES and AI, and when edge computing helps.
 - [제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/) (2026-12-10, 한국어): PoC 범위 체크리스트, 비용 다섯 덩어리, FAQ 6문항, 단계별 6단계. Paleyes 외 2022(ACM Computing Surveys), Tercan·Meisen 2022, 산업통상부 2026-11-03·2026-03-12 기준. 특정 업체 가격 미포함.
 - [How to Scope a Manufacturing AI Proof of Concept: Scope, Timeline, and Cost](https://sungsiwon.github.io/en/manufacturing-ai-poc-scope-cost/) (2026-12-10, English): A scoping checklist, what drives PoC timelines, five cost buckets, why successful PoCs fail to reach production (integration, monitoring, updating, user trust), and Korea's 2026 policy on reusing proven models.
 - [제조 AI 에이전트란? 챗봇·RPA·MES 자동화와 무엇이 다른가: 공장에서 맡길 수 있는 일과 아직 어려운 일 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-ai-agent/) (2026-12-09, 한국어): 제조 AI 에이전트 정의, MES·RPA·챗봇·에이전트 비교표, FAQ 6문항, 시작 6단계. Ren 외 2025·2026, Zou 외 2025, ISA-95, 산업통상부 2026-03-12·2026-06-23 기준.
