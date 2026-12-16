@@ -1,6 +1,6 @@
-# 성시원 제조 AI 아카이브 (sianism manufacturing-AI archive)
+# sianism 제조 AI 아카이브 (sianism manufacturing-AI archive)
 
-> A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English. Author: 성시원 (sianism), 책임연구원 in service planning at INTERX (인터엑스), a manufacturing AI company. Posts are personal summaries based on public sources, not official company positions.
+> A personal manufacturing-AI knowledge archive run by an individual, sianism. Not a company site or a news outlet. Each post is kept here in Korean and English. Author: sianism, 책임연구원 in service planning at INTERX (인터엑스), a manufacturing AI company. Posts are personal summaries based on public sources, not official company positions.
 
 Each post exists in Korean (ko) and English (en); the Korean page is the original.
 

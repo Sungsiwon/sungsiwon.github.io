@@ -2,13 +2,13 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)</title><meta name="description" content="제조 AI 도입 효과는 도입 전에 같은 정의로 재 둔 기준선과 비교해야 보입니다. ISO 22400 KPI 중 AI가 직접 바꾸는 지표(불량률·재작업률 등)와 종합 지표(OEE)를 짝짓는 법, OEE 계산 예시, FAQ 6문항.">
-<meta name="author" content="성시원 (sianism)"><link rel="canonical" href="https://sungsiwon.github.io/ko/manufacturing-ai-kpi-oee/">
+<meta name="author" content="sianism"><link rel="canonical" href="https://sungsiwon.github.io/ko/manufacturing-ai-kpi-oee/">
 <link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/manufacturing-ai-kpi-oee/">
 <link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/manufacturing-ai-kpi-oee/">
 <link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/manufacturing-ai-kpi-oee/">
 <meta property="og:type" content="article"><meta property="og:title" content="제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)">
 <meta property="og:description" content="제조 AI 도입 효과는 도입 전에 같은 정의로 재 둔 기준선과 비교해야 보입니다. ISO 22400 KPI 중 AI가 직접 바꾸는 지표(불량률·재작업률 등)와 종합 지표(OEE)를 짝짓는 법, OEE 계산 예시, FAQ 6문항."><meta property="og:url" content="https://sungsiwon.github.io/ko/manufacturing-ai-kpi-oee/">
-<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">
+<meta property="og:site_name" content="sianism 제조 AI 아카이브 · sianism archive">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-kpi-oee.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/manufacturing-ai-kpi-oee.jpg">
@@ -19,8 +19,7 @@
   {
    "@type": "Person",
    "@id": "https://sungsiwon.github.io/#person",
-   "name": "성시원",
-   "alternateName": "sianism",
+   "name": "sianism",
    "url": "https://sungsiwon.github.io/",
    "jobTitle": "책임연구원 (서비스기획)",
    "worksFor": {
@@ -67,7 +66,7 @@
    ],
    "isPartOf": {
     "@type": "WebSite",
-    "name": "성시원 제조 AI 아카이브",
+    "name": "sianism 제조 AI 아카이브",
     "url": "https://sungsiwon.github.io/"
    },
    "workTranslation": {
@@ -145,7 +144,7 @@ figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaptio
 ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
 .related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
 .clusters h3{font-size:1.05em;margin-top:1.4em}
-footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-11-19"><meta property="article:modified_time" content="2026-11-18"></head><body><header class="site"><a href="/">홈 · 성시원 제조 AI 아카이브</a><a href="/en/manufacturing-ai-kpi-oee/" hreflang="en">English</a></header><main><article><h1>제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)</h1><div class="meta"><p>글쓴이 <span>성시원 (sianism)</span> · 게시일 <time datetime="2026-11-19">2026-11-19</time> · 수정일 <time datetime="2026-11-18">2026-11-18</time></p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p>다른 채널에서 보기: <a href="https://blog.naver.com/sangza40/224483722521" rel="noopener">네이버 블로그</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529290717035274240/" rel="noopener">LinkedIn</a> · <a href="https://sianism.tistory.com/entry/제조-AI-도입-효과-측정-방법-ISO-22400-KPI로-OEE·가용률·효율·품질률-계산하고-기준선-잡는-법-계산-예시-포함-2026" rel="noopener">티스토리</a> · <a href="https://careerly.co.kr/community/post/127905" rel="noopener">커리어리</a> · <a href="https://brunch.co.kr/@sianism/10" rel="noopener">브런치</a> · <a href="https://medium.com/@sangza40/how-to-measure-the-impact-of-manufacturing-ai-oee-and-iso-22400-kpis-with-a-worked-example-74ad185f0bcf" rel="noopener">Medium (영문)</a></p><p>English version: <a href="/en/manufacturing-ai-kpi-oee/" hreflang="en">How to Measure the Impact of Manufacturing AI: OEE and ISO 22400 KPIs, With a Worked Example</a></p></div><p>저는 2020년 설립된 제조 AI 기업 인터엑스(INTERX)에서 일하고 있습니다. 이 글은 국제 표준·연구기관 논문·정부 조사 등 공개 자료를 바탕으로 개인적으로 정리한 내용이며, 회사 공식 입장과는 다를 수 있습니다.</p>
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-11-19"><meta property="article:modified_time" content="2026-11-18"></head><body><header class="site"><a href="/">홈 · sianism 제조 AI 아카이브</a><a href="/en/manufacturing-ai-kpi-oee/" hreflang="en">English</a></header><main><article><h1>제조 AI 도입 효과, 어떤 지표로 재야 할까? OEE·불량률 등 ISO 22400 기준 KPI와 측정 순서 (계산 예시 + FAQ 6문항)</h1><div class="meta"><p>글쓴이 <span>sianism · 인터엑스 책임연구원(서비스기획)</span> · 게시일 <time datetime="2026-11-19">2026-11-19</time> · 수정일 <time datetime="2026-11-18">2026-11-18</time></p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p>다른 채널에서 보기: <a href="https://blog.naver.com/sangza40/224483722521" rel="noopener">네이버 블로그</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529290717035274240/" rel="noopener">LinkedIn</a> · <a href="https://sianism.tistory.com/entry/제조-AI-도입-효과-측정-방법-ISO-22400-KPI로-OEE·가용률·효율·품질률-계산하고-기준선-잡는-법-계산-예시-포함-2026" rel="noopener">티스토리</a> · <a href="https://careerly.co.kr/community/post/127905" rel="noopener">커리어리</a> · <a href="https://brunch.co.kr/@sianism/10" rel="noopener">브런치</a> · <a href="https://medium.com/@sangza40/how-to-measure-the-impact-of-manufacturing-ai-oee-and-iso-22400-kpis-with-a-worked-example-74ad185f0bcf" rel="noopener">Medium (영문)</a></p><p>English version: <a href="/en/manufacturing-ai-kpi-oee/" hreflang="en">How to Measure the Impact of Manufacturing AI: OEE and ISO 22400 KPIs, With a Worked Example</a></p></div><p>저는 2020년 설립된 제조 AI 기업 인터엑스(INTERX)에서 일하고 있습니다. 이 글은 국제 표준·연구기관 논문·정부 조사 등 공개 자료를 바탕으로 개인적으로 정리한 내용이며, 회사 공식 입장과는 다를 수 있습니다.</p>
 <p><strong>제조 AI의 도입 효과는 '도입 전에 같은 정의로 재 둔 KPI'와 비교해야 보입니다.</strong> 지표는 국제 표준 ISO 22400이 정리한 제조 운영 KPI(설비종합효율 OEE, 불량률, 재작업률 등)를 기준으로 고르고, AI가 바꾸려는 것에 직접 닿는 지표 1~2개와 공장 전체를 보는 종합 지표 1개를 짝지어 보는 것을 권합니다.</p>
 <p>먼저 알아 둘 세 가지입니다.</p>
 <ul>
@@ -246,4 +245,4 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-t
 <li>중소벤처기업부, 「스마트공장 도입 중기, 생산성 향상 등 성과」(2019-03-08), 대한민국 정책브리핑: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148858991">https://www.korea.kr/news/policyNewsView.do?newsId=148858991</a></li>
 <li>중소벤처기업부, 「2024년 스마트제조혁신 실태조사 결과 발표」(2025-04-28), KDI 경제정보센터: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=266057">https://eiec.kdi.re.kr/policy/materialView.do?num=266057</a></li>
 </ul>
-<p><em>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 공개 자료를 바탕으로 한 개인 정리입니다.</em></p></article><nav class="related"><h2>함께 읽기</h2><ul><li><a href="/ko/ai-data-readiness-small-manufacturers/">중소 제조기업 AI 도입, 무엇부터 준비하나? 미리 챙길 데이터 5가지 (체크리스트 + FAQ)</a></li><li><a href="/ko/ai-vision-inspection-criteria/">AI 비전 검사 솔루션, 무엇을 기준으로 고를까? 지표·검증·현장 조건 7가지 기준 (비교표 템플릿 + FAQ 6문항)</a></li><li><a href="/ko/injection-molding-defect-ai/">사출성형 불량, AI는 어떻게 원인을 찾을까? 공정 데이터·센서·비전 3가지 접근 정리 (비교표 + FAQ 6문항)</a></li><li><a href="/ko/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/">AI 자율제조 vs 스마트팩토리 vs MES, 뭐가 다를까? (자주 묻는 질문 정리)</a></li></ul></nav></main><footer><p>성시원(sianism)이 개인적으로 운영하는 제조 AI 지식 아카이브입니다. 회사 사이트나 언론 매체가 아니며, 각 글의 한국어·영어 원문을 모아 둡니다.</p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>
+<p><em>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 공개 자료를 바탕으로 한 개인 정리입니다.</em></p></article><nav class="related"><h2>함께 읽기</h2><ul><li><a href="/ko/ai-data-readiness-small-manufacturers/">중소 제조기업 AI 도입, 무엇부터 준비하나? 미리 챙길 데이터 5가지 (체크리스트 + FAQ)</a></li><li><a href="/ko/ai-vision-inspection-criteria/">AI 비전 검사 솔루션, 무엇을 기준으로 고를까? 지표·검증·현장 조건 7가지 기준 (비교표 템플릿 + FAQ 6문항)</a></li><li><a href="/ko/injection-molding-defect-ai/">사출성형 불량, AI는 어떻게 원인을 찾을까? 공정 데이터·센서·비전 3가지 접근 정리 (비교표 + FAQ 6문항)</a></li><li><a href="/ko/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/">AI 자율제조 vs 스마트팩토리 vs MES, 뭐가 다를까? (자주 묻는 질문 정리)</a></li></ul></nav></main><footer><p>sianism이 개인적으로 운영하는 제조 AI 지식 아카이브입니다. 회사 사이트나 언론 매체가 아니며, 각 글의 한국어·영어 원문을 모아 둡니다.</p><p>저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>

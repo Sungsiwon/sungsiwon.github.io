@@ -13,15 +13,16 @@ GA4_SNIPPET = (
     f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
     f"gtag('js',new Date());gtag('config','{GA4_MEASUREMENT_ID}');</script>"
 )
-AUTHOR_KO = "성시원 (sianism)"
+AUTHOR_KO = "sianism"  # 2026-12-16: 실명 제거, 필명 sianism (시원님 승인 t200s1317)
+BYLINE = {"ko": "sianism · 인터엑스 책임연구원(서비스기획)", "en": "sianism · INTERX principal researcher (service planning)"}
 DISC = {"ko": "저는 제조 AI 기업 인터엑스에서 일하고 있고, 이 글은 개인 정리입니다.",
         "en": "I work at INTERX, a manufacturing AI company, and this post is my personal summary."}
-ABOUT = {"ko": "성시원(sianism)이 개인적으로 운영하는 제조 AI 지식 아카이브입니다. 회사 사이트나 언론 매체가 아니며, 각 글의 한국어·영어 원문을 모아 둡니다.",
-         "en": "A personal manufacturing-AI knowledge archive run by an individual, 성시원 (sianism). Not a company site or a news outlet. Each post is kept here in Korean and English."}
+ABOUT = {"ko": "sianism이 개인적으로 운영하는 제조 AI 지식 아카이브입니다. 회사 사이트나 언론 매체가 아니며, 각 글의 한국어·영어 원문을 모아 둡니다.",
+         "en": "A personal manufacturing-AI knowledge archive run by an individual, sianism. Not a company site or a news outlet. Each post is kept here in Korean and English."}
 CH_LABEL = {"naver": ("네이버 블로그", "Naver Blog"), "linkedin": ("LinkedIn", "LinkedIn"), "tistory": ("티스토리", "Tistory"),
             "careerly": ("커리어리", "Careerly"), "brunch": ("브런치", "Brunch"), "medium": ("Medium (영문)", "Medium")}
 PERSON = {
-    "@type": "Person", "@id": SITE + "/#person", "name": "성시원", "alternateName": "sianism", "url": SITE + "/",
+    "@type": "Person", "@id": SITE + "/#person", "name": "sianism", "url": SITE + "/",
     "jobTitle": "책임연구원 (서비스기획)", "worksFor": {"@type": "Organization", "name": "INTERX (인터엑스)", "url": "https://interxlab.com"},
     "sameAs": ["https://www.linkedin.com/in/siwon-sung-518329140", "https://blog.naver.com/sangza40", "https://sianism.tistory.com",
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
@@ -429,7 +430,7 @@ def head(lang, title, desc, canonical, alts=None, og_type="website", image=None,
         h.append(f'<link rel="alternate" hreflang="{l}" href="{u}">')
     h += [f'<meta property="og:type" content="{og_type}"><meta property="og:title" content="{esc(title)}">',
           f'<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canonical}">',
-          f'<meta property="og:site_name" content="성시원 제조 AI 아카이브 · sianism archive">',
+          f'<meta property="og:site_name" content="sianism 제조 AI 아카이브 · sianism archive">',
           f'<meta property="og:locale" content="{"ko_KR" if lang=="ko" else "en_US"}">',
           '<meta name="twitter:card" content="summary_large_image">']
     if image: h.append(f'<meta property="og:image" content="{image}"><meta name="twitter:image" content="{image}">')
@@ -441,7 +442,7 @@ def head(lang, title, desc, canonical, alts=None, og_type="website", image=None,
 def top(lang, other=None):
     home = "홈" if lang == "ko" else "Home"
     o = f'<a href="{other[1]}" hreflang="{other[0]}">{"English" if other[0]=="en" else "한국어"}</a>' if other else ""
-    return f'<header class="site"><a href="/">{home} · 성시원 제조 AI 아카이브</a>{o}</header><main>'
+    return f'<header class="site"><a href="/">{home} · sianism 제조 AI 아카이브</a>{o}</header><main>'
 
 def foot(lang):
     return f'</main><footer><p>{esc(ABOUT[lang])}</p><p>{esc(DISC[lang])}</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>\n'
@@ -458,7 +459,7 @@ def build_post(p, lang):
     art = {"@type": "Article", "@id": url(lang, slug) + "#article", "headline": m["title"], "description": m["desc"],
            "inLanguage": lang, "datePublished": p["date"], "dateModified": modified(p), "author": {"@id": SITE + "/#person"},
            "publisher": {"@id": SITE + "/#person"}, "image": img, "mainEntityOfPage": url(lang, slug), "keywords": p["keywords"],
-           "isPartOf": {"@type": "WebSite", "name": "성시원 제조 AI 아카이브", "url": SITE + "/"},
+           "isPartOf": {"@type": "WebSite", "name": "sianism 제조 AI 아카이브", "url": SITE + "/"},
            "workTranslation" if lang == "ko" else "translationOfWork": {"@id": url(other, slug) + "#article"},
            "sameAs": [u for k, u in p["channels"].items()
                       if (lang == "ko" and k in ("naver",)) or (lang == "en" and k == "medium")]}
@@ -476,12 +477,12 @@ def build_post(p, lang):
     s += f'<article><h1>{esc(m["title"])}</h1><div class="meta">'
     pub, mod = p["date"], modified(p)
     if lang == "ko":
-        s += f'<p>글쓴이 <span>{esc(AUTHOR_KO)}</span> · 게시일 <time datetime="{pub}">{pub}</time>'
+        s += f'<p>글쓴이 <span>{esc(BYLINE['ko'])}</span> · 게시일 <time datetime="{pub}">{pub}</time>'
         if mod != pub:
             s += f' · 수정일 <time datetime="{mod}">{mod}</time>'
         s += '</p>'
     else:
-        s += f'<p>By <span>{esc(AUTHOR_KO)}</span> · Published <time datetime="{pub}">{pub}</time>'
+        s += f'<p>By <span>{esc(BYLINE['en'])}</span> · Published <time datetime="{pub}">{pub}</time>'
         if mod != pub:
             s += f' · Updated <time datetime="{mod}">{mod}</time>'
         s += '</p>'
@@ -493,11 +494,11 @@ def build_post(p, lang):
     write(f"{lang}/{slug}/index.html", s)
 
 def build_home():
-    site = {"@type": "WebSite", "@id": SITE + "/#website", "name": "성시원 제조 AI 아카이브 (sianism archive)", "url": SITE + "/",
+    site = {"@type": "WebSite", "@id": SITE + "/#website", "name": "sianism 제조 AI 아카이브 (sianism archive)", "url": SITE + "/",
             "description": ABOUT["en"], "inLanguage": ["ko", "en"], "author": {"@id": SITE + "/#person"}}
-    s = head("ko", "성시원 제조 AI 아카이브 · sianism manufacturing-AI archive", ABOUT["ko"] + " " + ABOUT["en"], SITE + "/",
+    s = head("ko", "sianism 제조 AI 아카이브 · sianism manufacturing-AI archive", ABOUT["ko"] + " " + ABOUT["en"], SITE + "/",
              jsonld={"@context": "https://schema.org", "@graph": [PERSON, site]}, image=f"{SITE}/assets/{POSTS[0]['slug']}.jpg")
-    s += top("ko") + f'<h1>성시원 제조 AI 아카이브</h1><p>{esc(ABOUT["ko"])}</p><p lang="en">{esc(ABOUT["en"])}</p><p>{esc(DISC["ko"])}<br><span lang="en">{esc(DISC["en"])}</span></p>'
+    s += top("ko") + f'<h1>sianism 제조 AI 아카이브</h1><p>{esc(ABOUT["ko"])}</p><p lang="en">{esc(ABOUT["en"])}</p><p>{esc(DISC["ko"])}<br><span lang="en">{esc(DISC["en"])}</span></p>'
     s += '<div class="clusters">'
     s += '<h2>주제별로 모아 보기</h2><p lang="en">Topics by theme</p>'
     for c in CLUSTERS:
@@ -516,47 +517,47 @@ def build_home():
             s += f'<li><time datetime="{p["date"]}">{p["date"]}</time><a href="/{lang}/{p["slug"]}/">{esc(p[lang]["title"])}</a></li>'
         s += "</ul>"
     write("index.html", s + foot("ko"))
-    write("404.html", head("ko", "404 · 성시원 제조 AI 아카이브", "Page not found", SITE + "/404.html") + top("ko") +
+    write("404.html", head("ko", "404 · sianism 제조 AI 아카이브", "Page not found", SITE + "/404.html") + top("ko") +
           '<h1>404</h1><p>페이지를 찾을 수 없습니다. / Page not found. <a href="/">홈 / Home</a></p>' + foot("ko"))
 
 # Sitemap <lastmod> only: date of the last git commit that changed each page (its HTML, source markdown or image),
-# checked 2026-12-16 (grok, decision pivot-6). Page dateModified / visible 수정일 are left unchanged.
+# checked 2026-12-16 (grok, decision pivot-6); all set to 2026-12-16 after the pen-name change (approval t200s1317). Page dateModified / visible 수정일 are left unchanged.
 # When a page changes, update its entry here (or use max(entry, modified(p))).
 SITEMAP_LASTMOD = {
-    "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-11-18",
-    "/en/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-13",
-    "/en/ai-data-readiness-small-manufacturers/": "2026-11-18",
-    "/en/ai-vision-inspection-criteria/": "2026-11-18",
-    "/en/battery-process-ai/": "2026-12-08",
-    "/en/factory-machine-data-collection/": "2026-12-15",
-    "/en/injection-molding-defect-ai/": "2026-11-18",
-    "/en/manufacturing-ai-agent/": "2026-12-13",
-    "/en/manufacturing-ai-kpi-oee/": "2026-11-20",
-    "/en/manufacturing-ai-poc-scope-cost/": "2026-12-15",
-    "/en/manufacturing-data-space/": "2026-11-18",
-    "/en/manufacturing-digital-twin-checklist/": "2026-11-18",
-    "/en/manufacturing-llm-vs-general-llm/": "2026-11-18",
-    "/en/manufacturing-process-optimization-ai/": "2026-12-08",
-    "/en/predictive-quality-ai/": "2026-12-03",
-    "/en/welding-quality-ai-data/": "2026-11-18",
-    "/ko/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-11-18",
-    "/ko/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-13",
-    "/ko/ai-data-readiness-small-manufacturers/": "2026-11-18",
-    "/ko/ai-vision-inspection-criteria/": "2026-11-18",
-    "/ko/battery-process-ai/": "2026-12-08",
-    "/ko/factory-machine-data-collection/": "2026-12-15",
-    "/ko/injection-molding-defect-ai/": "2026-11-18",
-    "/ko/manufacturing-ai-agent/": "2026-12-13",
-    "/ko/manufacturing-ai-kpi-oee/": "2026-11-20",
-    "/ko/manufacturing-ai-poc-scope-cost/": "2026-12-11",
-    "/ko/manufacturing-data-space/": "2026-11-18",
-    "/ko/manufacturing-digital-twin-checklist/": "2026-11-18",
-    "/ko/manufacturing-llm-vs-general-llm/": "2026-11-18",
-    "/ko/manufacturing-process-optimization-ai/": "2026-12-08",
-    "/ko/predictive-quality-ai/": "2026-12-03",
-    "/ko/welding-quality-ai-data/": "2026-11-18",
+    "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-12-16",
+    "/en/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-16",
+    "/en/ai-data-readiness-small-manufacturers/": "2026-12-16",
+    "/en/ai-vision-inspection-criteria/": "2026-12-16",
+    "/en/battery-process-ai/": "2026-12-16",
+    "/en/factory-machine-data-collection/": "2026-12-16",
+    "/en/injection-molding-defect-ai/": "2026-12-16",
+    "/en/manufacturing-ai-agent/": "2026-12-16",
+    "/en/manufacturing-ai-kpi-oee/": "2026-12-16",
+    "/en/manufacturing-ai-poc-scope-cost/": "2026-12-16",
+    "/en/manufacturing-data-space/": "2026-12-16",
+    "/en/manufacturing-digital-twin-checklist/": "2026-12-16",
+    "/en/manufacturing-llm-vs-general-llm/": "2026-12-16",
+    "/en/manufacturing-process-optimization-ai/": "2026-12-16",
+    "/en/predictive-quality-ai/": "2026-12-16",
+    "/en/welding-quality-ai-data/": "2026-12-16",
+    "/ko/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-12-16",
+    "/ko/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-16",
+    "/ko/ai-data-readiness-small-manufacturers/": "2026-12-16",
+    "/ko/ai-vision-inspection-criteria/": "2026-12-16",
+    "/ko/battery-process-ai/": "2026-12-16",
+    "/ko/factory-machine-data-collection/": "2026-12-16",
+    "/ko/injection-molding-defect-ai/": "2026-12-16",
+    "/ko/manufacturing-ai-agent/": "2026-12-16",
+    "/ko/manufacturing-ai-kpi-oee/": "2026-12-16",
+    "/ko/manufacturing-ai-poc-scope-cost/": "2026-12-16",
+    "/ko/manufacturing-data-space/": "2026-12-16",
+    "/ko/manufacturing-digital-twin-checklist/": "2026-12-16",
+    "/ko/manufacturing-llm-vs-general-llm/": "2026-12-16",
+    "/ko/manufacturing-process-optimization-ai/": "2026-12-16",
+    "/ko/predictive-quality-ai/": "2026-12-16",
+    "/ko/welding-quality-ai-data/": "2026-12-16",
 }
-HOME_SITEMAP_LASTMOD = "2026-12-14"
+HOME_SITEMAP_LASTMOD = "2026-12-16"
 
 def build_meta():
     now = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -573,8 +574,8 @@ def build_meta():
                                                            "PerplexityBot", "Perplexity-User", "Google-Extended", "Googlebot", "Bingbot", "Yeti",
                                                            "Applebot", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "cohere-ai", "MistralAI-User"]) +
           f"Sitemap: {SITE}/sitemap.xml\n")
-    L = ["# 성시원 제조 AI 아카이브 (sianism manufacturing-AI archive)", "",
-         f"> {ABOUT['en']} Author: 성시원 (sianism), 책임연구원 in service planning at INTERX (인터엑스), a manufacturing AI company. Posts are personal summaries based on public sources, not official company positions.", "",
+    L = ["# sianism 제조 AI 아카이브 (sianism manufacturing-AI archive)", "",
+         f"> {ABOUT['en']} Author: sianism, 책임연구원 in service planning at INTERX (인터엑스), a manufacturing AI company. Posts are personal summaries based on public sources, not official company positions.", "",
          "Each post exists in Korean (ko) and English (en); the Korean page is the original.", "", "## Posts", ""]
     for p in POSTS:
         L.append(f"- [{p['ko']['title']}]({url('ko',p['slug'])}) ({p['date']}, 한국어): {p['ko']['summary']}")
@@ -583,7 +584,7 @@ def build_meta():
           "- [LinkedIn](https://www.linkedin.com/in/siwon-sung-518329140)", ""]
     write("llms.txt", "\n".join(L))
     F = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
-         '<title>성시원 제조 AI 아카이브 (sianism archive)</title>', f'<subtitle>{esc(ABOUT["en"])}</subtitle>',
+         '<title>sianism 제조 AI 아카이브 (sianism archive)</title>', f'<subtitle>{esc(ABOUT["en"])}</subtitle>',
          f'<link href="{SITE}/feed.xml" rel="self"/>', f'<link href="{SITE}/"/>', f'<id>{SITE}/</id>',
          f'<updated>{CONTENT_UPDATED}T00:00:00+09:00</updated>', f'<author><name>{esc(AUTHOR_KO)}</name><uri>{SITE}/</uri></author>']
     for p in POSTS:
