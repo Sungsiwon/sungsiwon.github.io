@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company. This is my personal summary of public sources (international standards, NIST publications, and Korean government documents) and does not represent my employer's official position.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company. This is my personal summary of public sources (international standards, NIST publications, and Korean government documents) and does not represent my employer's official position.
 
 "Let's build a digital twin" is an easy sentence to say in a planning meeting and a hard one to act on. The standards community has spent the last few years making the term more precise, and that precision turns out to be the most useful planning tool available.
 

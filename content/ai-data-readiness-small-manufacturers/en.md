@@ -1,4 +1,4 @@
-*Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on public sources such as Korean government surveys and international standards; it does not represent my employer's official position.*
+> Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on public sources such as Korean government surveys and international standards; it does not represent my employer's official position.
 
 If you run or support a small or mid-sized manufacturer and someone asks, "How do we start with AI?", the most useful answer is not a model name. It is this: **pick one problem, then check whether five kinds of data exist for it and can be linked to the same product.** Buying new sensors or software can come later.
 

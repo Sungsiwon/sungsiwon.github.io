@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary based on public sources such as research papers and Korean government and research-institute announcements; it does not represent my employer's official position.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary based on public sources such as research papers and Korean government and research-institute announcements; it does not represent my employer's official position.
 
 A **manufacturing-specific LLM** is a language model adapted for factory work, either by training a general model further on manufacturing documents and terminology, or by connecting it to a company's own documents so it can look things up before it answers. If a general-purpose LLM is a model that *knows broadly*, a manufacturing-specific LLM is one that *understands shop-floor language and can point to its sources*.
 

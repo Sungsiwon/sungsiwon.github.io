@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a manufacturing AI company founded in 2020. This post is my personal summary of public research papers and government material, not an official company view.*
+> Disclosure: I work at INTERX, a manufacturing AI company founded in 2020. This post is my personal summary of public research papers and government material, not an official company view.
 
 If you search for "AI in battery manufacturing," you will find plenty of promises. What is harder to find is a plain answer to a narrower question: in which steps of lithium-ion cell production has machine learning actually been studied, and where are the gaps?
 

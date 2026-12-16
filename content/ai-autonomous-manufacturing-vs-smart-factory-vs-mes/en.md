@@ -1,4 +1,4 @@
-*Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary based on public sources such as Korean government documents and international standards; it does not represent my employer's official position.*
+> Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary based on public sources such as Korean government documents and international standards; it does not represent my employer's official position.
 
 If you follow manufacturing technology in Korea, you have probably noticed a new phrase showing up in policy papers and trade press: **AI autonomous manufacturing** (AI 자율제조). It often appears next to two older terms, **smart factory** and **MES** (Manufacturing Execution System), and the three are easy to blur together.
 

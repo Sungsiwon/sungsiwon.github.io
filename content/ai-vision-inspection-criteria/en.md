@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public research papers and a Korean government survey; it does not represent my employer's official position, and it does not recommend or compare any specific product.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public research papers and a Korean government survey; it does not represent my employer's official position, and it does not recommend or compare any specific product.
 
 When you evaluate an AI visual inspection system, the most useful question is not "How accurate is it?" It is **"How many real defects does it miss, and how many good parts does it reject, on images from our own line that it has never seen?"** Research on industrial inspection keeps returning to the same point: on factory data where defects are rare, a single accuracy figure says very little.
 

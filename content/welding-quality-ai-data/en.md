@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public review papers and international standards; it does not represent my employer's official position.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public review papers and international standards; it does not represent my employer's official position.
 
 AI for weld quality works at two points in time. **After welding,** models read photos or radiographic images to find defects. **During welding,** models read sensor signals such as current, voltage, sound, and light to catch defects as they form. Most recent research focuses on the second, because a defect found during the weld can still be corrected, or the weld can be stopped.
 

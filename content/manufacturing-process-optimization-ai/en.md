@@ -1,4 +1,4 @@
-*Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on a 2026 review paper, the NIST/SEMATECH statistics handbook, and Korean government releases; it does not represent my employer's official position.*
+> Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on a 2026 review paper, the NIST/SEMATECH statistics handbook, and Korean government releases; it does not represent my employer's official position.
 
 **Manufacturing process optimization AI learns the relationship between process settings, such as temperature, pressure, speed, and time, and quality outcomes. It then recommends settings that should give the quality you want.** Most approaches work in two steps. First, build a process model that predicts quality from settings. Second, run an optimization algorithm on that model to find the best settings (Paranjape et al., 2026).
 

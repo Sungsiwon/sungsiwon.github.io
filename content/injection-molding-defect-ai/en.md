@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company. This article is my personal summary of public sources (peer-reviewed papers and Korean government documents) and does not represent my employer's official position.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company. This article is my personal summary of public sources (peer-reviewed papers and Korean government documents) and does not represent my employer's official position.
 
 Injection molding looks simple from the outside: melt plastic, fill a mold, hold pressure, cool, eject. The difficulty is in the details. A 2022 review in *The International Journal of Advanced Manufacturing Technology* identifies warpage and shrinkage as the most common quality problems in plastic injection molding, and explains that the effects of process parameters such as mold temperature, melt temperature, injection rate, injection pressure, holding pressure, and holding and cooling time are coupled with each other. That coupling is why parameter setting has relied so heavily on the long experience of skilled operators.
 

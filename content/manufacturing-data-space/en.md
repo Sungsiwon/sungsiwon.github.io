@@ -1,6 +1,6 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public materials from Korean, German, and EU government sources; it does not represent my employer's official position.*
-
-*Disclosure: my employer, INTERX, participates in Korea's Manufacturing-X program.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of public materials from Korean, German, and EU government sources; it does not represent my employer's official position.
+>
+> Disclosure: my employer, INTERX, participates in Korea's Manufacturing-X program.
 
 A **manufacturing data space** is a shared ecosystem in which companies exchange manufacturing and product data through common standards **while each keeps control of its own data**. It is not a central platform that collects everyone's data in one place. The data stays with its owner, and the owner decides who may use it, when, and how. People call this data sovereignty, and it is the idea everything else rests on.
 

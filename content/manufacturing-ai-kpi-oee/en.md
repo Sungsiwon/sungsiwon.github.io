@@ -1,4 +1,4 @@
-*Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of an international standard, a NIST-affiliated paper, and Korean government surveys; it does not represent my employer's official position.*
+> Disclosure: I work at INTERX, a Korean manufacturing AI company (founded 2020). This article is my personal summary of an international standard, a NIST-affiliated paper, and Korean government surveys; it does not represent my employer's official position.
 
 You can only see the impact of manufacturing AI **against a baseline measured before deployment, using the same definitions**. Choose the metrics from ISO 22400, the international standard that defines KPIs for manufacturing operations management. A practical pattern is to pair one or two KPIs that the AI acts on directly with one composite KPI that shows the whole picture.
 

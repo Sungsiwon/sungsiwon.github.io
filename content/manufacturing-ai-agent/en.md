@@ -1,4 +1,4 @@
-*Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on recent research papers, the ISA-95 standard, and Korean government releases; it does not represent my employer's official position.*
+> Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on recent research papers, the ISA-95 standard, and Korean government releases; it does not represent my employer's official position.
 
 **An AI agent is an AI system that takes a goal, works out the steps, and uses tools to act, not just answer.** A 2025 concept review for manufacturing (Ren Y. et al.) describes AI agents as "autonomous systems designed to perceive, reason, and act within dynamic environments," and notes that their definitions, capability boundaries, and practical applications in smart manufacturing remain unclear. A chatbot gives you an answer. An agent tries to carry a task through several steps, such as drafting a production plan or checking delivery risk.
 
