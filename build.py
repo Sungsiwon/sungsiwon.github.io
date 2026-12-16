@@ -519,13 +519,52 @@ def build_home():
     write("404.html", head("ko", "404 · 성시원 제조 AI 아카이브", "Page not found", SITE + "/404.html") + top("ko") +
           '<h1>404</h1><p>페이지를 찾을 수 없습니다. / Page not found. <a href="/">홈 / Home</a></p>' + foot("ko"))
 
+# Sitemap <lastmod> only: date of the last git commit that changed each page (its HTML, source markdown or image),
+# checked 2026-12-16 (grok, decision pivot-6). Page dateModified / visible 수정일 are left unchanged.
+# When a page changes, update its entry here (or use max(entry, modified(p))).
+SITEMAP_LASTMOD = {
+    "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-11-18",
+    "/en/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-13",
+    "/en/ai-data-readiness-small-manufacturers/": "2026-11-18",
+    "/en/ai-vision-inspection-criteria/": "2026-11-18",
+    "/en/battery-process-ai/": "2026-12-08",
+    "/en/factory-machine-data-collection/": "2026-12-15",
+    "/en/injection-molding-defect-ai/": "2026-11-18",
+    "/en/manufacturing-ai-agent/": "2026-12-13",
+    "/en/manufacturing-ai-kpi-oee/": "2026-11-20",
+    "/en/manufacturing-ai-poc-scope-cost/": "2026-12-15",
+    "/en/manufacturing-data-space/": "2026-11-18",
+    "/en/manufacturing-digital-twin-checklist/": "2026-11-18",
+    "/en/manufacturing-llm-vs-general-llm/": "2026-11-18",
+    "/en/manufacturing-process-optimization-ai/": "2026-12-08",
+    "/en/predictive-quality-ai/": "2026-12-03",
+    "/en/welding-quality-ai-data/": "2026-11-18",
+    "/ko/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-11-18",
+    "/ko/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-13",
+    "/ko/ai-data-readiness-small-manufacturers/": "2026-11-18",
+    "/ko/ai-vision-inspection-criteria/": "2026-11-18",
+    "/ko/battery-process-ai/": "2026-12-08",
+    "/ko/factory-machine-data-collection/": "2026-12-15",
+    "/ko/injection-molding-defect-ai/": "2026-11-18",
+    "/ko/manufacturing-ai-agent/": "2026-12-13",
+    "/ko/manufacturing-ai-kpi-oee/": "2026-11-20",
+    "/ko/manufacturing-ai-poc-scope-cost/": "2026-12-11",
+    "/ko/manufacturing-data-space/": "2026-11-18",
+    "/ko/manufacturing-digital-twin-checklist/": "2026-11-18",
+    "/ko/manufacturing-llm-vs-general-llm/": "2026-11-18",
+    "/ko/manufacturing-process-optimization-ai/": "2026-12-08",
+    "/ko/predictive-quality-ai/": "2026-12-03",
+    "/ko/welding-quality-ai-data/": "2026-11-18",
+}
+HOME_SITEMAP_LASTMOD = "2026-12-14"
+
 def build_meta():
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-          f'<url><loc>{SITE}/</loc><lastmod>{CONTENT_UPDATED}</lastmod></url>']
+          f'<url><loc>{SITE}/</loc><lastmod>{HOME_SITEMAP_LASTMOD}</lastmod></url>']
     for p in POSTS:
         for lang in ("ko", "en"):
-            sm.append(f'<url><loc>{url(lang,p["slug"])}</loc><lastmod>{modified(p)}</lastmod>'
+            sm.append(f'<url><loc>{url(lang,p["slug"])}</loc><lastmod>{max(SITEMAP_LASTMOD.get(f"/{lang}/{p["slug"]}/", ""), modified(p))}</lastmod>'
                       f'<xhtml:link rel="alternate" hreflang="ko" href="{url("ko",p["slug"])}"/>'
                       f'<xhtml:link rel="alternate" hreflang="en" href="{url("en",p["slug"])}"/></url>')
     write("sitemap.xml", "\n".join(sm + ["</urlset>"]) + "\n")
