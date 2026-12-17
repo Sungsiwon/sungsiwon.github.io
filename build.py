@@ -36,7 +36,12 @@ POSTS = [  # newest first
             "desc": "Public manufacturing datasets are great for practice and for learning which variables matter. Check the license first, and do not expect them to replace your own factory data.",
             "summary": "Five sources of open manufacturing data compared by operator, contents and terms, how KAMP's 50 datasets break down, KAMP's planned upgrade to Manufacturing AI 24, license checks, and a portfolio workflow."},
      "keywords": ["제조AI데이터셋", "KAMP", "인공지능제조플랫폼", "AI허브", "공공데이터포털", "공개데이터셋", "manufacturing dataset", "KAMP Korea AI Manufacturing Platform", "SECOM dataset", "open data"],
-     "channels": {"naver": "https://blog.naver.com/sangza40/224520559636"}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224520559636",
+                  "tistory": "https://sianism.tistory.com/entry/제조-AI-데이터셋-어디서-받을까-KAMP-50종-분류-AI-허브·공공데이터포털·UCI-SECOM·NIST-AM-Bench-비교와-라이선스-확인법-2026",
+                  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7539459306405134336/",
+                  "medium": "https://medium.com/@sangza40/where-to-find-open-datasets-for-manufacturing-ai-kamp-ai-hub-uci-secom-and-nist-am-bench-7e54f2a6b015",
+                  "careerly": "https://careerly.co.kr/community/post/128300",
+                  "brunch": "https://brunch.co.kr/@sianism/18"},},
     {"slug": "factory-machine-data-collection", "date": "2026-12-14",
      "ko": {"title": "공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)",
             "desc": "설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.",
@@ -533,6 +538,8 @@ def build_home():
 # checked 2026-12-16 (grok, decision pivot-6); all set to 2026-12-16 after the pen-name change (approval t200s1317). Page dateModified / visible 수정일 are left unchanged.
 # When a page changes, update its entry here (or use max(entry, modified(p))).
 SITEMAP_LASTMOD = {
+    "/ko/open-manufacturing-ai-datasets/": "2026-12-18",
+    "/en/open-manufacturing-ai-datasets/": "2026-12-18",
     "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-12-16",
     "/en/ai-basic-act-high-impact-ai-manufacturing/": "2026-12-16",
     "/en/ai-data-readiness-small-manufacturers/": "2026-12-16",
