@@ -6,6 +6,8 @@ Each post exists in Korean (ko) and English (en); the Korean page is the origina
 
 ## Posts
 
+- [제조 AI 연습용 공개 데이터셋 어디서 구할까? KAMP·AI 허브·공공데이터포털·해외 공개 데이터 정리 (표 + FAQ 6문항)](https://sungsiwon.github.io/ko/open-manufacturing-ai-datasets/) (2026-12-17, 한국어): 제조 AI 공개 데이터 다섯 곳 비교표, KAMP 50종 분류(목록 기준일 2026-11-26), FAQ 6문항. 공공데이터포털·KAMP·중기부 2026-10-29·AI 허브·UCI·NIST 기준.
+- [Where to Find Open Datasets for Manufacturing AI: KAMP, AI Hub, UCI SECOM, and NIST AM Bench](https://sungsiwon.github.io/en/open-manufacturing-ai-datasets/) (2026-12-17, English): Five sources of open manufacturing data compared by operator, contents and terms, how KAMP's 50 datasets break down, KAMP's planned upgrade to Manufacturing AI 24, license checks, and a portfolio workflow.
 - [공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)](https://sungsiwon.github.io/ko/factory-machine-data-collection/) (2026-12-14, 한국어): 설비 데이터 수집 5가지 방법 비교표, OPC UA·MQTT 비교표, FAQ 6문항. 리트로핏 체계적 리뷰(2022), IEC 62541, OASIS MQTT 5.0, NIST SP 500-325, ISA-95, 중기부 2026-10-29 기준.
 - [How Do You Collect Data From Factory Machines? PLC, OPC UA, MQTT, and Legacy Equipment](https://sungsiwon.github.io/en/factory-machine-data-collection/) (2026-12-14, English): Three retrofitting routes (PLC changes, gateways, added sensors), OPC UA vs MQTT, connecting legacy serial and Modbus equipment, sharing machine data between MES and AI, and when edge computing helps.
 - [제조 AI PoC, 범위·기간·비용은 어떻게 잡을까? 중소 제조기업용 단계별 체크리스트와 공공 지원 사업 확인법 (표 + FAQ 6문항)](https://sungsiwon.github.io/ko/manufacturing-ai-poc-scope-cost/) (2026-12-10, 한국어): PoC 범위 체크리스트, 비용 다섯 덩어리, FAQ 6문항, 단계별 6단계. Paleyes 외 2022(ACM Computing Surveys), Tercan·Meisen 2022, 산업통상부 2026-11-03·2026-03-12 기준. 특정 업체 가격 미포함.

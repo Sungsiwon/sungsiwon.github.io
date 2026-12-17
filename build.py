@@ -28,6 +28,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "open-manufacturing-ai-datasets", "date": "2026-12-17",
+     "ko": {"title": "제조 AI 연습용 공개 데이터셋 어디서 구할까? KAMP·AI 허브·공공데이터포털·해외 공개 데이터 정리 (표 + FAQ 6문항)",
+            "desc": "제조 AI 공개 데이터는 KAMP(데이터셋 50종)·AI 허브·공공데이터포털, 해외 UCI SECOM·NIST AM Bench에서 구할 수 있습니다. 출처별 이용 조건, 라이선스 확인 3단계, 공개 데이터의 한계, 포트폴리오 6단계.",
+            "summary": "제조 AI 공개 데이터 다섯 곳 비교표, KAMP 50종 분류(목록 기준일 2026-11-26), FAQ 6문항. 공공데이터포털·KAMP·중기부 2026-10-29·AI 허브·UCI·NIST 기준."},
+     "en": {"title": "Where to Find Open Datasets for Manufacturing AI: KAMP, AI Hub, UCI SECOM, and NIST AM Bench",
+            "desc": "Public manufacturing datasets are great for practice and for learning which variables matter. Check the license first, and do not expect them to replace your own factory data.",
+            "summary": "Five sources of open manufacturing data compared by operator, contents and terms, how KAMP's 50 datasets break down, KAMP's planned upgrade to Manufacturing AI 24, license checks, and a portfolio workflow."},
+     "keywords": ["제조AI데이터셋", "KAMP", "인공지능제조플랫폼", "AI허브", "공공데이터포털", "공개데이터셋", "manufacturing dataset", "KAMP Korea AI Manufacturing Platform", "SECOM dataset", "open data"],
+     "channels": {}},
     {"slug": "factory-machine-data-collection", "date": "2026-12-14",
      "ko": {"title": "공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)",
             "desc": "설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.",
