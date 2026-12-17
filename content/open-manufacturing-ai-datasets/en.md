@@ -56,7 +56,7 @@ It speeds up practice and model exploration, but it cannot replace validation in
 5. Evaluate on data not used for training, ideally later in time.
 6. In your conclusion, write down what more you would need to use the model in a real factory.
 
-The original Korean post: {NAVER_URL}
+The original Korean post: https://blog.naver.com/sangza40/224520559636
 
 ## Sources
 - Public Data Portal (Korea), "50 Manufacturing AI Datasets" catalog, Small and Medium Business Technology Information Promotion Agency (reference date 2026-11-26, Korean): https://www.data.go.kr/data/15089213/fileData.do

@@ -36,7 +36,7 @@ POSTS = [  # newest first
             "desc": "Public manufacturing datasets are great for practice and for learning which variables matter. Check the license first, and do not expect them to replace your own factory data.",
             "summary": "Five sources of open manufacturing data compared by operator, contents and terms, how KAMP's 50 datasets break down, KAMP's planned upgrade to Manufacturing AI 24, license checks, and a portfolio workflow."},
      "keywords": ["제조AI데이터셋", "KAMP", "인공지능제조플랫폼", "AI허브", "공공데이터포털", "공개데이터셋", "manufacturing dataset", "KAMP Korea AI Manufacturing Platform", "SECOM dataset", "open data"],
-     "channels": {}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224520559636"}},
     {"slug": "factory-machine-data-collection", "date": "2026-12-14",
      "ko": {"title": "공장 설비 데이터, 어떻게 모을까? PLC·OPC UA·MQTT·엣지 방식 비교와 오래된 설비 연결 순서 (비교표 + FAQ 6문항)",
             "desc": "설비 데이터는 PLC 직접 연결, 게이트웨이 프로토콜 변환, 센서 덧붙이기의 세 가지 길로 모읍니다. OPC UA와 MQTT 차이, 20년 된 설비 연결법, MES·AI 공용 수집 구조, 시작 6단계.",
