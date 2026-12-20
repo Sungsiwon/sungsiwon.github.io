@@ -28,6 +28,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "2027-manufacturing-ai-policy", "date": "2026-12-21",
+     "ko": {"title": "2027 제조 AI 정부정책·지원사업, 무엇이 달라지나: 2027 예산과 스마트공장 구축지원사업 공고 제2026-637호 정리 (비교표 + 지원한도표 + 1/6 마감 전 체크리스트 + FAQ 6문항)",
+            "desc": "2027년 제조 AI 정부정책·지원사업 변화를 정리합니다. 2027년도 예산(총지출 825조 원), 산업통상부 제조 AI전환(M.AX) 및 메가프로젝트 예산, 중기부 스마트공장 공고 제2026-637호의 통합공고·단일 신청·AAS 표준 변화, 유형별 지원한도, 2027-01-06 17:00 마감 전 체크리스트, FAQ 6문항.",
+            "summary": "2027 예산 요약표, 2026 vs 2027 스마트공장 공고 비교표, 유형별 지원 과제수·기간·한도·비율 표, 1/6 마감 전 체크리스트, FAQ 6문항. 국회·부처 보도자료·공고문 등 1차 출처 기준이며, 실제 집행·세부는 최종·변경 공고에 따라 달라질 수 있음."},
+     "en": {"title": "What Changes in 2027 Government Policy and Support Programs for Manufacturing AI in Korea?",
+            "desc": "The 2027 budget for manufacturing AI in Korea, changes in the 2027 Smart Factory Support Program (MSS Notice No. 2026-637), support limits by track, and a checklist before the January 6, 2027 deadline.",
+            "summary": "2027 budget table, 2026 vs 2027 smart factory call comparison, support limits by track, pre-deadline checklist, and FAQ. Based on primary government sources; actual spending and details may change."},
+     "keywords": ["제조AI", "2027정부정책", "스마트공장", "정부지원사업", "스마트공장구축지원사업", "제조데이터표준", "manufacturing AI Korea", "smart factory", "Korea AI policy", "government support"],
+     "channels": {}},
     {"slug": "open-manufacturing-ai-datasets", "date": "2026-12-17",
      "ko": {"title": "제조 AI 연습용 공개 데이터셋 어디서 구할까? KAMP·AI 허브·공공데이터포털·해외 공개 데이터 정리 (표 + FAQ 6문항)",
             "desc": "제조 AI 공개 데이터는 KAMP(데이터셋 50종)·AI 허브·공공데이터포털, 해외 UCI SECOM·NIST AM Bench에서 구할 수 있습니다. 출처별 이용 조건, 라이선스 확인 3단계, 공개 데이터의 한계, 포트폴리오 6단계.",
@@ -538,6 +547,8 @@ def build_home():
 # checked 2026-12-16 (grok, decision pivot-6); all set to 2026-12-16 after the pen-name change (approval t200s1317). Page dateModified / visible 수정일 are left unchanged.
 # When a page changes, update its entry here (or use max(entry, modified(p))).
 SITEMAP_LASTMOD = {
+    "/ko/2027-manufacturing-ai-policy/": "2026-12-21",
+    "/en/2027-manufacturing-ai-policy/": "2026-12-21",
     "/ko/open-manufacturing-ai-datasets/": "2026-12-18",
     "/en/open-manufacturing-ai-datasets/": "2026-12-18",
     "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-12-16",
