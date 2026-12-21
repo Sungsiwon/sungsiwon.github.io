@@ -8,6 +8,7 @@ Three terms to know first:
 - **Guidebook**: the analysis walkthrough that comes with each KAMP dataset, showing which variables were used to predict what.
 - **Terms of use**: these differ by dataset. Check whether modification is allowed, whether attribution is required, and whether you must apply for approval.
 
+<figure><img src="/assets/open-manufacturing-ai-datasets.jpg" alt="A small robot and a learner open a wooden chest of colorful cards on a table, with boxes on shelves behind them" width="1280" height="720" loading="lazy"><figcaption>Public data is a treasure chest for practice. Read the terms before you open it</figcaption></figure>
 
 ## Five places to look (checked 2026-12-17)
 

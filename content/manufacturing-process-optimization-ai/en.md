@@ -8,8 +8,7 @@ Three terms to know first:
 - **Offline optimization** sets good parameters before production starts. **Online optimization** keeps adjusting them during production as conditions change.
 - **A process model** is a stand-in for the real process that you can test safely. It can be a simulation or a predictive model trained on design-of-experiments (DoE) data or historical production data.
 
-[IMAGE: image.jpg — place here, directly below the list]
-[Caption: When an expert's feel for the process becomes data, the path to better settings starts to show]
+<figure><img src="/assets/manufacturing-process-optimization-ai.jpg" alt="A small robot examines the knobs on a process control panel with a magnifying glass, with a dotted path leading to a hill topped by a star" width="1280" height="720" loading="lazy"><figcaption>When an expert's feel for the process becomes data, the path to better settings starts to show</figcaption></figure>
 
 ## Why not experiment on the real line?
 
