@@ -36,7 +36,12 @@ POSTS = [  # newest first
             "desc": "The 2027 budget for manufacturing AI in Korea, changes in the 2027 Smart Factory Support Program (MSS Notice No. 2026-637), support limits by track, and a checklist before the January 6, 2027 deadline.",
             "summary": "2027 budget table, 2026 vs 2027 smart factory call comparison, support limits by track, pre-deadline checklist, and FAQ. Based on primary government sources; actual spending and details may change."},
      "keywords": ["제조AI", "2027정부정책", "스마트공장", "정부지원사업", "스마트공장구축지원사업", "제조데이터표준", "manufacturing AI Korea", "smart factory", "Korea AI policy", "government support"],
-     "channels": {}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224524657134",
+                  "tistory": "https://sianism.tistory.com/entry/2027-제조-AI-정부정책·지원사업-무엇이-달라지나-2027-예산-스마트공장-공고-제2026-637호-변경점-유형별-지원한도와-16-마감-전-체크리스트-2026",
+                  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7540907392889204736/",
+                  "medium": "https://medium.com/@sangza40/what-changes-in-2027-government-policy-and-support-programs-for-manufacturing-ai-in-korea-da8721656677",
+                  "careerly": "https://careerly.co.kr/community?post=128362",
+                  "brunch": "https://brunch.co.kr/@sianism/19"},},
     {"slug": "open-manufacturing-ai-datasets", "date": "2026-12-17",
      "ko": {"title": "제조 AI 연습용 공개 데이터셋 어디서 구할까? KAMP·AI 허브·공공데이터포털·해외 공개 데이터 정리 (표 + FAQ 6문항)",
             "desc": "제조 AI 공개 데이터는 KAMP(데이터셋 50종)·AI 허브·공공데이터포털, 해외 UCI SECOM·NIST AM Bench에서 구할 수 있습니다. 출처별 이용 조건, 라이선스 확인 3단계, 공개 데이터의 한계, 포트폴리오 6단계.",
@@ -547,8 +552,8 @@ def build_home():
 # checked 2026-12-16 (grok, decision pivot-6); all set to 2026-12-16 after the pen-name change (approval t200s1317). Page dateModified / visible 수정일 are left unchanged.
 # When a page changes, update its entry here (or use max(entry, modified(p))).
 SITEMAP_LASTMOD = {
-    "/ko/2027-manufacturing-ai-policy/": "2026-12-21",
-    "/en/2027-manufacturing-ai-policy/": "2026-12-21",
+    "/ko/2027-manufacturing-ai-policy/": "2026-12-22",
+    "/en/2027-manufacturing-ai-policy/": "2026-12-22",
     "/ko/open-manufacturing-ai-datasets/": "2026-12-18",
     "/en/open-manufacturing-ai-datasets/": "2026-12-18",
     "/en/ai-autonomous-manufacturing-vs-smart-factory-vs-mes/": "2026-12-16",
