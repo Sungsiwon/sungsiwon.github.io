@@ -28,6 +28,15 @@ PERSON = {
                "https://brunch.co.kr/@sianism", "https://medium.com/@sangza40", "https://github.com/Sungsiwon"],
 }
 POSTS = [  # newest first
+    {"slug": "few-defect-data-manufacturing-ai", "date": "2026-12-23",
+     "ko": {"title": "불량 데이터가 적을 때 제조 AI는 어떻게 학습할까? 비지도 이상 탐지(unsupervised anomaly detection)·데이터 증강·합성 불량(synthetic defect)·소수 샘플·라벨 모으기 비교 (비교표 + FAQ 6문항)",
+            "desc": "불량 데이터가 적을 때는 비지도 이상 탐지(unsupervised anomaly detection, 정상 데이터만 배우는 이상 탐지), 데이터 증강, 합성 불량(synthetic defect) 생성, 소수 샘플 학습, 능동 학습·준지도 학습으로 학습을 준비합니다. 라벨 모으는 순서와 검증 주의점(나누고 나서 증강, 현장 데이터 평가, 미검·과검 분리).",
+            "summary": "불량 데이터가 적을 때 쓰는 다섯 가지 방법 비교표, 검증 주의 세 가지, FAQ 6문항, 용어집. MVTec AD 논문(CVPR 2019·IJCV 2021), Liu 외 2023, Shorten·Khoshgoftaar 2019, scikit-learn, Kapoor·Narayanan 2023, Carvalho 외 2023, Hütten 외 2024 기준."},
+     "en": {"title": "How Does Manufacturing AI Learn When Defect Data Is Scarce? Anomaly Detection, Augmentation, Synthetic Defects, and Labeling",
+            "desc": "When defects are rare, start from normal data, use the few defect samples carefully, and evaluate on real production data with missed defects and false alarms reported separately.",
+            "summary": "Five approaches compared: anomaly detection from normal data, data augmentation, synthetic defect generation, few-shot learning, and active or semi-supervised labeling. Plus how to collect labels, three validation rules, FAQ, and glossary."},
+     "keywords": ["불량데이터", "이상탐지", "비지도학습", "데이터증강", "합성데이터", "능동학습", "few defect data", "industrial anomaly detection", "synthetic defects", "active learning"],
+     "channels": {}},
     {"slug": "2027-manufacturing-ai-policy", "date": "2026-12-21",
      "ko": {"title": "2027 제조 AI 정부정책·지원사업, 무엇이 달라지나: 2027 예산과 스마트공장 구축지원사업 공고 제2026-637호 정리 (비교표 + 지원한도표 + 1/6 마감 전 체크리스트 + FAQ 6문항)",
             "desc": "2027년 제조 AI 정부정책·지원사업 변화를 정리합니다. 2027년도 예산(총지출 825조 원), 산업통상부 제조 AI전환(M.AX) 및 메가프로젝트 예산, 중기부 스마트공장 공고 제2026-637호의 통합공고·단일 신청·AAS 표준 변화, 유형별 지원한도, 2027-01-06 17:00 마감 전 체크리스트, FAQ 6문항.",
@@ -552,6 +561,8 @@ def build_home():
 # checked 2026-12-16 (grok, decision pivot-6); all set to 2026-12-16 after the pen-name change (approval t200s1317). Page dateModified / visible 수정일 are left unchanged.
 # When a page changes, update its entry here (or use max(entry, modified(p))).
 SITEMAP_LASTMOD = {
+    "/ko/few-defect-data-manufacturing-ai/": "2026-12-23",
+    "/en/few-defect-data-manufacturing-ai/": "2026-12-23",
     "/ko/2027-manufacturing-ai-policy/": "2026-12-22",
     "/en/2027-manufacturing-ai-policy/": "2026-12-22",
     "/ko/open-manufacturing-ai-datasets/": "2026-12-22",

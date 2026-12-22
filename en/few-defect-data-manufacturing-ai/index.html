@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH4D791WR7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH4D791WR7');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Does Manufacturing AI Learn When Defect Data Is Scarce? Anomaly Detection, Augmentation, Synthetic Defects, and Labeling</title><meta name="description" content="When defects are rare, start from normal data, use the few defect samples carefully, and evaluate on real production data with missed defects and false alarms reported separately.">
+<meta name="author" content="sianism"><link rel="canonical" href="https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/">
+<link rel="alternate" hreflang="en" href="https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/">
+<link rel="alternate" hreflang="ko" href="https://sungsiwon.github.io/ko/few-defect-data-manufacturing-ai/">
+<link rel="alternate" hreflang="x-default" href="https://sungsiwon.github.io/ko/few-defect-data-manufacturing-ai/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Does Manufacturing AI Learn When Defect Data Is Scarce? Anomaly Detection, Augmentation, Synthetic Defects, and Labeling">
+<meta property="og:description" content="When defects are rare, start from normal data, use the few defect samples carefully, and evaluate on real production data with missed defects and false alarms reported separately."><meta property="og:url" content="https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/">
+<meta property="og:site_name" content="sianism 제조 AI 아카이브 · sianism archive">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sungsiwon.github.io/assets/few-defect-data-manufacturing-ai.jpg"><meta name="twitter:image" content="https://sungsiwon.github.io/assets/few-defect-data-manufacturing-ai.jpg">
+<link rel="alternate" type="application/atom+xml" title="sianism archive" href="https://sungsiwon.github.io/feed.xml">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://sungsiwon.github.io/#person",
+   "name": "sianism",
+   "url": "https://sungsiwon.github.io/",
+   "jobTitle": "책임연구원 (서비스기획)",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "INTERX (인터엑스)",
+    "url": "https://interxlab.com"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/siwon-sung-518329140",
+    "https://blog.naver.com/sangza40",
+    "https://sianism.tistory.com",
+    "https://brunch.co.kr/@sianism",
+    "https://medium.com/@sangza40",
+    "https://github.com/Sungsiwon"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/#article",
+   "headline": "How Does Manufacturing AI Learn When Defect Data Is Scarce? Anomaly Detection, Augmentation, Synthetic Defects, and Labeling",
+   "description": "When defects are rare, start from normal data, use the few defect samples carefully, and evaluate on real production data with missed defects and false alarms reported separately.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-11-18",
+   "author": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://sungsiwon.github.io/#person"
+   },
+   "image": "https://sungsiwon.github.io/assets/few-defect-data-manufacturing-ai.jpg",
+   "mainEntityOfPage": "https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/",
+   "keywords": [
+    "불량데이터",
+    "이상탐지",
+    "비지도학습",
+    "데이터증강",
+    "합성데이터",
+    "능동학습",
+    "few defect data",
+    "industrial anomaly detection",
+    "synthetic defects",
+    "active learning"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "sianism 제조 AI 아카이브",
+    "url": "https://sungsiwon.github.io/"
+   },
+   "translationOfWork": {
+    "@id": "https://sungsiwon.github.io/ko/few-defect-data-manufacturing-ai/#article"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sungsiwon.github.io/en/few-defect-data-manufacturing-ai/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does manufacturing AI learn when defect data is scarce?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It finds anomalies using normal data, expands the data it already has, or collects the few labels it needs more efficiently. Optical inspection in manufacturing often lacks the defective samples needed for supervised learning, or does not know which defects may appear (Bergmann et al., IJCV 2021). Teams therefore choose or combine the approaches below. See the comparison above. 1. Unsupervised anomaly detection (anomaly detection trained only on normal data) 2. Data augmentation such as rotation and color changes 3. Synthetic defects created artificially or with generative models 4. Few-shot learning that adapts to new tasks from few examples 5. Active learning that labels uncertain samples first, plus semi-supervised learning that also uses unlabeled data"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can defects be found using only normal data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Unsupervised anomaly detection (anomaly detection trained only on normal data) can do this. MVTec AD, a public benchmark (a shared dataset used to compare methods) for industrial inspection, contains 5,354 high-resolution color images in 15 categories. Its training set contains only defect-free images, while its test set contains both anomalous and normal images. It covers more than 70 defect types, such as scratches, dents, contamination, and structural changes, and marks the exact area of every anomaly pixel by pixel (pixel-level ground truth). Methods such as memorizing the features of small pieces (patches) of normal images, or summarizing how the features of normal patches are spread out (their distribution), have been studied in this setting. These results come from a public benchmark and should not be read as field performance. A survey of industrial image anomaly detection (Liu et al., 2023) also notes that most public datasets are not generated in a real production line. For setting the decision threshold, the MVTec AD journal paper argues that even if a few defective samples are available, it is better to set the threshold from normal data alone, because the given defects are not guaranteed to represent all possible anomalies (Bergmann et al., IJCV 2021). That concerns the threshold; performance evaluation should use field data that includes real defects, as in Q5."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can AI inspection work when there are very few defect images? How do the methods differ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Several approaches can work, but each needs different data and has different weaknesses. 1. Unsupervised anomaly detection (anomaly detection trained only on normal data): learns only from good-part images and flags deviations. It suits lines where defect photos are hard to collect, but classifying the defect type needs a separate step (Liu et al., 2023). 2. Data augmentation: transforms existing data, for example by changing shape or position (geometric transformations such as rotation and flipping), changing colors, blurring or sharpening with filters (kernel filters), mixing images, randomly erasing parts of an image, or using GANs (generative adversarial networks, AI models that create fake images). However, if the original data is far less diverse than the test data, no augmentation technique can fix that, and augmentation works best when training and test data come from the same distribution (Shorten & Khoshgoftaar, 2019). In other words, it transforms and expands existing data rather than creating defect types that are not there. 3. Synthetic defect generation: One approach cuts a patch from an image and pastes it at a random location, training the model to distinguish normal images from these altered ones. Another trains on automatically generated synthetic anomalies placed on normal images, aiming to also detect real anomalies. GAN-based defect synthesis that learns by creating and then removing defects, synthesis that learns defect types across products, and anomaly image generation from a few defect samples using diffusion models (AI models that start from random noise and gradually remove it to create an image) have also been studied. 4. Few-shot learning: aims to adapt quickly to a new task with few samples by using prior knowledge, that is, what the model has already learned (Wang et al., 2020). In inspection, some work classifies anomalies and marks their locations without extra training, in a zero-shot setting or with only a few normal images. It is not specific to manufacturing, so check it on your own line's data. 5. Active learning and semi-supervised learning: see Q4. Synthetic defects have limits. Artificially created training labels are usually inferior to real labels, and models that locate defects and are trained with artificial labels often perform worse (Liu et al., 2023). The same survey notes that one method using synthesized anomaly images is susceptible to failure when the synthetic anomalies are too similar to normal images, and a paper on generating anomaly images with diffusion models explains that existing anomaly generation methods suffer from low authenticity or inaccurate alignment between generated anomalies and their masks. If you use synthetic data, first check that it looks realistic and that defect locations are correct."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When defect data is too scarce, how do we collect labels for training manufacturing AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Collect normal data first, have people check and label the ambiguous samples first, reuse the defect samples you already have, and standardize the labeling criteria. 1. Collect normal data first. In highly optimized production lines, defective samples are hard to obtain while normal samples are easy to obtain (Wang et al., 2022). Normal data can be used directly to train anomaly detection and to set the threshold. 2. Label ambiguous samples first (active learning). Active learning, in which the model picks the samples it is most unsure about and asks a person to label them, aims to maximize model performance while labeling as few samples as possible (Ren et al., 2021). In an active learning system, structures identified as anomalous can indicate that a particular image should be included in training (Bergmann et al., IJCV 2021). 3. Reuse existing defect samples. Use the defect samples you already have as material for augmentation or synthesis, but keep some aside for evaluation, as in Q5. 4. Standardize labeling criteria. Defect labeling requires expert-level precision for accurate localization and is costly, and the data is imbalanced because normal products dominate (Cheng et al., 2025, arXiv preprint). Agree on reference examples and decision rules first so that different labelers reach the same judgment. 5. Use unlabeled data (semi-supervised learning). Samples without a defect label can also be used for training. One example is semi-supervised learning for flash defects on injection-molded parts that uses samples without defects."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How should a model trained on scarce defect data be validated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Split the data first, apply augmentation only to the training data, and evaluate on field data that includes real defects, reporting missed defects and false alarms separately. - Split, then augment. The scikit-learn documentation lists not keeping training and test data separate as a common cause of data leakage (information meant for testing leaking into training), and recommends splitting into training and test sets before any preprocessing step. Kapoor and Narayanan (2023) surveyed 294 papers with leakage across 17 fields and explain that oversampling before splitting lets data created from the training set enter the test set, so the two are not fully separated. Because augmentation also replicates or transforms data, it is safest to apply it only to the training data after splitting. - Evaluate on field data. Carvalho et al. (2023) recommend splitting into training, validation, and test sets (for example 50–70 / 15–30 / 15–30%) and evaluating on real production data, and using false positive and false negative rates instead of accuracy because of the imbalance. Do not judge field performance from synthetic defects or public benchmarks alone. - Separate missed defects from false alarms. The MVTec AD journal paper notes that only 2.7% of test-set pixels are marked anomalous, and that a high false positive rate leads to many defect-free parts being wrongly rejected, which makes segmentation results meaningless in industrial settings. Hütten et al. (2024) also note that processes differ in whether they need to reduce false positives or false negatives. If safety is at stake, weight missed defects more; if false alarms create a heavy re-inspection burden, weight false alarms more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "In what order should we start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1. Define the goal: decide whether to judge only defect or no defect, or to classify defect types. 2. Review the data: how much normal data exists, how many defect samples there are, and whether they are labeled. 3. Choose methods: if there are almost no defects, start with unsupervised anomaly detection (anomaly detection from normal data); if there are a few, compare augmentation, synthesis, and few-shot learning. 4. Collect labels: have people check the samples the model is uncertain about first, and standardize labeling criteria (Q4). 5. Split, then augment: split training, validation, and test data first, and augment or oversample only the training data (Q5). 6. Evaluate on field data and repeat: report missed defects and false alarms separately on data with real defects, and label samples flagged by anomaly detection to build up data. Public datasets can be useful for practicing these methods. But some carry non-commercial licenses, so check the terms of use (for example, MVTec AD is licensed under CC BY-NC-SA 4.0). The original Korean post: {NAVER_URL}"
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>:root{color-scheme:light dark;--fg:#1d1d1f;--bg:#fff;--mut:#666;--line:#ddd;--acc:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mut:#a0a0a0;--line:#333;--acc:#6aa9ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+main,header.site,footer{max-width:760px;margin:0 auto;padding:0 20px}header.site{padding-top:18px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+a{color:var(--acc)}h1{font-size:1.7em;line-height:1.35;margin:.8em 0 .4em}h2{font-size:1.3em;margin-top:2em}h3{font-size:1.1em;margin-top:1.6em}
+.meta{color:var(--mut);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:1.5em}.meta p{margin:.2em 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(127,127,127,.12)}
+figure{margin:1.5em 0}img{max-width:100%;height:auto;border-radius:6px}figcaption{color:var(--mut);font-size:14px;text-align:center}
+ul.posts{list-style:none;padding:0}ul.posts li{margin:0 0 1.1em}ul.posts time{color:var(--mut);font-size:14px;display:block}
+.related{margin:2.4em 0 0;padding-top:1.2em;border-top:1px solid var(--line)}.related h2{margin-top:0;font-size:1.2em}.related ul{padding-left:1.2em}
+.clusters h3{font-size:1.05em;margin-top:1.4em}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:3em;padding:16px 20px 40px}</style><meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-11-18"></head><body><header class="site"><a href="/">Home · sianism 제조 AI 아카이브</a><a href="/ko/few-defect-data-manufacturing-ai/" hreflang="ko">한국어</a></header><main><article><h1>How Does Manufacturing AI Learn When Defect Data Is Scarce? Anomaly Detection, Augmentation, Synthetic Defects, and Labeling</h1><div class="meta"><p>By <span>sianism · INTERX principal researcher (service planning)</span> · Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-11-18">2026-11-18</time></p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p>한국어 원문: <a href="/ko/few-defect-data-manufacturing-ai/" hreflang="ko">불량 데이터가 적을 때 제조 AI는 어떻게 학습할까? 비지도 이상 탐지(unsupervised anomaly detection)·데이터 증강·합성 불량(synthetic defect)·소수 샘플·라벨 모으기 비교 (비교표 + FAQ 6문항)</a></p></div><blockquote>
+<p>Disclosure: I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. This article is my personal summary based on peer-reviewed papers and official documentation; it does not represent my employer's official position and does not discuss specific products.</p>
+</blockquote>
+<p><strong>When defect data is scarce, manufacturing AI is usually prepared in one of five ways:</strong></p>
+<ol>
+<li>Unsupervised anomaly detection (anomaly detection trained only on normal data)</li>
+<li>Data augmentation that transforms existing samples</li>
+<li>Synthetic defects created on normal images or generated with models</li>
+<li>Few-shot learning that adapts to new tasks from few examples</li>
+<li>Labeling strategies such as active learning, plus semi-supervised learning (training that also uses unlabeled data)</li>
+</ol>
+<p>Optical inspection in manufacturing often lacks the defective samples needed for supervised learning, or does not know in advance which defects may appear (Bergmann et al., IJCV 2021). So rather than picking one method, start by looking at what data your line actually has.</p>
+<p>Three terms to know first:</p>
+<ul>
+<li><strong>Unsupervised anomaly detection (anomaly detection trained only on normal data)</strong>: learns only from defect-free normal data and flags deviations from normal. Research papers also use other names for nearly the same idea, such as novelty detection, outlier detection, and one-class classification.</li>
+<li><strong>Data augmentation</strong>: increases training data by transforming existing samples, for example with rotation, color changes, or image mixing.</li>
+<li><strong>Missed defects vs false alarms</strong>: a missed defect is a false negative; a false alarm is a false positive, a good part rejected as defective.</li>
+</ul>
+<figure><img src="/assets/few-defect-data-manufacturing-ai.jpg" alt="A small robot examining a few defective parts among normal products lined up on an inspection conveyor" width="1280" height="720" loading="lazy"><figcaption>The rarer the defects, the more important it is to decide how to use the normal data and the few defect samples you have</figcaption></figure>
+
+<h2>Five approaches compared</h2>
+<ul>
+<li><strong>Unsupervised anomaly detection (anomaly detection from normal data)</strong>: learns only normal data, then detects and localizes "something unusual." No defect labels are needed to start, but it tells you that something is abnormal, not which defect type it is.</li>
+<li><strong>Data augmentation</strong>: makes the model more robust to variations of the data you already have. It does not create defect types that are missing from the original data.</li>
+<li><strong>Synthetic defect generation</strong>: adds artificial defects to normal images or generates defect images with GANs (generative adversarial networks, AI models that create fake images) or diffusion models (AI models that start from random noise and gradually remove it to create an image). It needs a check that the results look realistic and that defect locations are marked correctly, and artificial supervision can be weaker than real supervision.</li>
+<li><strong>Few-shot learning</strong>: uses prior knowledge to adapt quickly to a new task with few examples. It is a general machine-learning concept, so applying it on a production line needs separate validation.</li>
+<li><strong>Labeling (active learning and semi-supervised learning)</strong>: a person labels first the samples the model is most uncertain about, and unlabeled data can also be used. Consistent labeling criteria and expert review are needed.</li>
+</ul>
+<p>Real production lines often combine several of these approaches.</p>
+<h2>Three validation rules</h2>
+<ul>
+<li><strong>Split first, then augment or oversample (oversampling adds extra copies or newly created samples so the scarcer class is better represented).</strong> If augmentation or oversampling happens before the data is split, samples created from the training set can end up in the test set (scikit-learn documentation; Kapoor &amp; Narayanan, 2023).</li>
+<li><strong>Evaluate on real production data.</strong> Split into training, validation, and test sets (for example 50–70 / 15–30 / 15–30%), and evaluate on real production data (Carvalho et al., 2023).</li>
+<li><strong>Report missed defects and false alarms separately.</strong> Rare defects make the data imbalanced, so accuracy alone is not enough, and processes differ in which error they most need to reduce (Bergmann et al., IJCV 2021; Carvalho et al., 2023; Hütten et al., 2024).</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Q1. How does manufacturing AI learn when defect data is scarce?</h3>
+<p><strong>It finds anomalies using normal data, expands the data it already has, or collects the few labels it needs more efficiently.</strong> Optical inspection in manufacturing often lacks the defective samples needed for supervised learning, or does not know which defects may appear (Bergmann et al., IJCV 2021). Teams therefore choose or combine the approaches below. See the comparison above.</p>
+<ol>
+<li>Unsupervised anomaly detection (anomaly detection trained only on normal data)</li>
+<li>Data augmentation such as rotation and color changes</li>
+<li>Synthetic defects created artificially or with generative models</li>
+<li>Few-shot learning that adapts to new tasks from few examples</li>
+<li>Active learning that labels uncertain samples first, plus semi-supervised learning that also uses unlabeled data</li>
+</ol>
+<h3>Q2. Can defects be found using only normal data?</h3>
+<p><strong>Yes. Unsupervised anomaly detection (anomaly detection trained only on normal data) can do this.</strong> MVTec AD, a public benchmark (a shared dataset used to compare methods) for industrial inspection, contains 5,354 high-resolution color images in 15 categories. Its training set contains only defect-free images, while its test set contains both anomalous and normal images. It covers more than 70 defect types, such as scratches, dents, contamination, and structural changes, and marks the exact area of every anomaly pixel by pixel (pixel-level ground truth). Methods such as memorizing the features of small pieces (patches) of normal images, or summarizing how the features of normal patches are spread out (their distribution), have been studied in this setting.</p>
+<p>These results come from a public benchmark and should not be read as field performance. A survey of industrial image anomaly detection (Liu et al., 2023) also notes that most public datasets are not generated in a real production line. For setting the decision threshold, the MVTec AD journal paper argues that even if a few defective samples are available, it is better to set the threshold from normal data alone, because the given defects are not guaranteed to represent all possible anomalies (Bergmann et al., IJCV 2021). That concerns the threshold; performance evaluation should use field data that includes real defects, as in Q5.</p>
+<h3>Q3. Can AI inspection work when there are very few defect images? How do the methods differ?</h3>
+<p><strong>Several approaches can work, but each needs different data and has different weaknesses.</strong></p>
+<ol>
+<li><strong>Unsupervised anomaly detection (anomaly detection trained only on normal data)</strong>: learns only from good-part images and flags deviations. It suits lines where defect photos are hard to collect, but classifying the defect type needs a separate step (Liu et al., 2023).</li>
+<li><strong>Data augmentation</strong>: transforms existing data, for example by changing shape or position (geometric transformations such as rotation and flipping), changing colors, blurring or sharpening with filters (kernel filters), mixing images, randomly erasing parts of an image, or using GANs (generative adversarial networks, AI models that create fake images).<br />
+   However, if the original data is far less diverse than the test data, no augmentation technique can fix that, and augmentation works best when training and test data come from the same distribution (Shorten &amp; Khoshgoftaar, 2019). In other words, it transforms and expands existing data rather than creating defect types that are not there.</li>
+<li><strong>Synthetic defect generation</strong>: One approach cuts a patch from an image and pastes it at a random location, training the model to distinguish normal images from these altered ones. Another trains on automatically generated synthetic anomalies placed on normal images, aiming to also detect real anomalies. GAN-based defect synthesis that learns by creating and then removing defects, synthesis that learns defect types across products, and anomaly image generation from a few defect samples using diffusion models (AI models that start from random noise and gradually remove it to create an image) have also been studied.</li>
+<li><strong>Few-shot learning</strong>: aims to adapt quickly to a new task with few samples by using prior knowledge, that is, what the model has already learned (Wang et al., 2020). In inspection, some work classifies anomalies and marks their locations without extra training, in a zero-shot setting or with only a few normal images. It is not specific to manufacturing, so check it on your own line's data.</li>
+<li><strong>Active learning and semi-supervised learning</strong>: see Q4.</li>
+</ol>
+<p>Synthetic defects have limits. Artificially created training labels are usually inferior to real labels, and models that locate defects and are trained with artificial labels often perform worse (Liu et al., 2023). The same survey notes that one method using synthesized anomaly images is susceptible to failure when the synthetic anomalies are too similar to normal images, and a paper on generating anomaly images with diffusion models explains that existing anomaly generation methods suffer from low authenticity or inaccurate alignment between generated anomalies and their masks. If you use synthetic data, first check that it looks realistic and that defect locations are correct.</p>
+<h3>Q4. When defect data is too scarce, how do we collect labels for training manufacturing AI?</h3>
+<p><strong>Collect normal data first, have people check and label the ambiguous samples first, reuse the defect samples you already have, and standardize the labeling criteria.</strong></p>
+<ol>
+<li><strong>Collect normal data first.</strong> In highly optimized production lines, defective samples are hard to obtain while normal samples are easy to obtain (Wang et al., 2022). Normal data can be used directly to train anomaly detection and to set the threshold.</li>
+<li><strong>Label ambiguous samples first (active learning).</strong> Active learning, in which the model picks the samples it is most unsure about and asks a person to label them, aims to maximize model performance while labeling as few samples as possible (Ren et al., 2021). In an active learning system, structures identified as anomalous can indicate that a particular image should be included in training (Bergmann et al., IJCV 2021).</li>
+<li><strong>Reuse existing defect samples.</strong> Use the defect samples you already have as material for augmentation or synthesis, but keep some aside for evaluation, as in Q5.</li>
+<li><strong>Standardize labeling criteria.</strong> Defect labeling requires expert-level precision for accurate localization and is costly, and the data is imbalanced because normal products dominate (Cheng et al., 2025, arXiv preprint). Agree on reference examples and decision rules first so that different labelers reach the same judgment.</li>
+<li><strong>Use unlabeled data (semi-supervised learning).</strong> Samples without a defect label can also be used for training. One example is semi-supervised learning for flash defects on injection-molded parts that uses samples without defects.</li>
+</ol>
+<h3>Q5. How should a model trained on scarce defect data be validated?</h3>
+<p><strong>Split the data first, apply augmentation only to the training data, and evaluate on field data that includes real defects, reporting missed defects and false alarms separately.</strong></p>
+<ul>
+<li><strong>Split, then augment.</strong> The scikit-learn documentation lists not keeping training and test data separate as a common cause of data leakage (information meant for testing leaking into training), and recommends splitting into training and test sets before any preprocessing step. Kapoor and Narayanan (2023) surveyed 294 papers with leakage across 17 fields and explain that oversampling before splitting lets data created from the training set enter the test set, so the two are not fully separated. Because augmentation also replicates or transforms data, it is safest to apply it only to the training data after splitting.</li>
+<li><strong>Evaluate on field data.</strong> Carvalho et al. (2023) recommend splitting into training, validation, and test sets (for example 50–70 / 15–30 / 15–30%) and evaluating on real production data, and using false positive and false negative rates instead of accuracy because of the imbalance. Do not judge field performance from synthetic defects or public benchmarks alone.</li>
+<li><strong>Separate missed defects from false alarms.</strong> The MVTec AD journal paper notes that only 2.7% of test-set pixels are marked anomalous, and that a high false positive rate leads to many defect-free parts being wrongly rejected, which makes segmentation results meaningless in industrial settings. Hütten et al. (2024) also note that processes differ in whether they need to reduce false positives or false negatives. If safety is at stake, weight missed defects more; if false alarms create a heavy re-inspection burden, weight false alarms more.</li>
+</ul>
+<h3>Q6. In what order should we start?</h3>
+<ol>
+<li><strong>Define the goal</strong>: decide whether to judge only defect or no defect, or to classify defect types.</li>
+<li><strong>Review the data</strong>: how much normal data exists, how many defect samples there are, and whether they are labeled.</li>
+<li><strong>Choose methods</strong>: if there are almost no defects, start with unsupervised anomaly detection (anomaly detection from normal data); if there are a few, compare augmentation, synthesis, and few-shot learning.</li>
+<li><strong>Collect labels</strong>: have people check the samples the model is uncertain about first, and standardize labeling criteria (Q4).</li>
+<li><strong>Split, then augment</strong>: split training, validation, and test data first, and augment or oversample only the training data (Q5).</li>
+<li><strong>Evaluate on field data and repeat</strong>: report missed defects and false alarms separately on data with real defects, and label samples flagged by anomaly detection to build up data.</li>
+</ol>
+<p>Public datasets can be useful for practicing these methods.</p>
+<p>But some carry non-commercial licenses, so check the terms of use (for example, MVTec AD is licensed under CC BY-NC-SA 4.0).</p>
+<p>The original Korean post: {NAVER_URL}</p>
+<h2>Sources</h2>
+<ul>
+<li>Bergmann, Fauser, Sattlegger, Steger, "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection," CVPR 2019: <a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html">https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html</a></li>
+<li>Bergmann, Batzner, Fauser, Sattlegger, Steger, "The MVTec Anomaly Detection Dataset," <em>International Journal of Computer Vision</em> 129, 1038–1059 (2021): <a href="https://link.springer.com/article/10.1007/s11263-020-01400-4">https://link.springer.com/article/10.1007/s11263-020-01400-4</a></li>
+<li>Roth et al., "Towards Total Recall in Industrial Anomaly Detection" (PatchCore), CVPR 2022: <a href="https://arxiv.org/abs/2106.08265">https://arxiv.org/abs/2106.08265</a></li>
+<li>Defard et al., "PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization," ICPR 2020 workshop: <a href="https://arxiv.org/abs/2011.08785">https://arxiv.org/abs/2011.08785</a></li>
+<li>Liu et al., "Deep Industrial Image Anomaly Detection: A Survey," arXiv:2301.11514 (2023): <a href="https://arxiv.org/abs/2301.11514">https://arxiv.org/abs/2301.11514</a></li>
+<li>Shorten &amp; Khoshgoftaar, "A survey on Image Data Augmentation for Deep Learning," <em>Journal of Big Data</em> 6 (2019): <a href="https://journalofbigdata.springeropen.com/articles/10.1186/s40537-019-0197-0">https://journalofbigdata.springeropen.com/articles/10.1186/s40537-019-0197-0</a></li>
+<li>Li et al., "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization," CVPR 2021: <a href="https://arxiv.org/abs/2104.04015">https://arxiv.org/abs/2104.04015</a></li>
+<li>Zavrtanik, Kristan, Skočaj, "DRÆM – A discriminatively trained reconstruction embedding for surface anomaly detection," ICCV 2021: <a href="https://arxiv.org/abs/2108.07610">https://arxiv.org/abs/2108.07610</a></li>
+<li>Zhang et al., "Defect-GAN: High-Fidelity Defect Synthesis for Automated Defect Inspection," WACV 2021: <a href="https://arxiv.org/abs/2103.15158">https://arxiv.org/abs/2103.15158</a></li>
+<li>Wang et al., "Defect Transfer GAN: Diverse Defect Synthesis for Data Augmentation," BMVC 2022: <a href="https://arxiv.org/abs/2302.08366">https://arxiv.org/abs/2302.08366</a></li>
+<li>Hu et al., "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model," AAAI 2024: <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28696">https://ojs.aaai.org/index.php/AAAI/article/view/28696</a></li>
+<li>Cheng et al., "A Comprehensive Survey for Real-World Industrial Defect Detection," arXiv:2507.13378 preprint (2025): <a href="https://arxiv.org/abs/2507.13378">https://arxiv.org/abs/2507.13378</a></li>
+<li>Jeong et al., "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation," CVPR 2023: <a href="https://arxiv.org/abs/2303.14814">https://arxiv.org/abs/2303.14814</a></li>
+<li>Wang, Yao, Kwok, Ni, "Generalizing from a Few Examples: A Survey on Few-Shot Learning," <em>ACM Computing Surveys</em> 53 (2020): <a href="https://arxiv.org/abs/1904.05046">https://arxiv.org/abs/1904.05046</a></li>
+<li>Ren et al., "A Survey of Deep Active Learning," <em>ACM Computing Surveys</em> 54 (2021): <a href="https://arxiv.org/abs/2009.00236">https://arxiv.org/abs/2009.00236</a></li>
+<li>scikit-learn, "Common pitfalls and recommended practices," §12.2 Data leakage: <a href="https://scikit-learn.org/stable/common_pitfalls.html">https://scikit-learn.org/stable/common_pitfalls.html</a></li>
+<li>Kapoor &amp; Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," <em>Patterns</em> 4, 100804 (2023): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10499856/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10499856/</a></li>
+<li>Carvalho, Durupt, Grandvalet, "A Review of Benchmarks for Visual Defect Detection in the Manufacturing Industry," arXiv:2305.13261 (2023): <a href="https://arxiv.org/abs/2305.13261">https://arxiv.org/abs/2305.13261</a></li>
+<li>Hütten et al., "Deep Learning for Automated Visual Inspection in Manufacturing and Maintenance: A Survey of Open-Access Papers," <em>Applied System Innovation</em> 7(1) 11 (2024): <a href="https://www.mdpi.com/2571-5577/7/1/11">https://www.mdpi.com/2571-5577/7/1/11</a></li>
+</ul>
+<p><em>I work as a principal researcher (service planning) at INTERX, a Korean manufacturing AI company founded in 2020. Views are my own.</em></p>
+<h2>Glossary</h2>
+<ul>
+<li>Unsupervised anomaly detection: learns only from defect-free normal data and flags whatever deviates from normal.</li>
+<li>Supervised learning: learning from data that comes with the correct answer (a label).</li>
+<li>Semi-supervised learning: learning that uses both labeled and unlabeled data.</li>
+<li>Active learning: the model picks the samples it is most unsure about and asks a person to label them.</li>
+<li>Few-shot learning: uses prior knowledge to adapt to a new task from few examples.</li>
+<li>Data augmentation: increases training data by transforming existing samples, for example by rotating, flipping, or changing colors.</li>
+<li>Synthetic defect: a defect that is artificially created or generated on a normal image.</li>
+<li>Geometric transformation: a change of shape or position, such as rotation or flipping.</li>
+<li>Color space transformation: a change to the colors of an image.</li>
+<li>Kernel filter: a filter that blurs or sharpens an image.</li>
+<li>Generative model: a model that creates new data similar to real data.</li>
+<li>Generative adversarial network (GAN): an AI model that creates fake images.</li>
+<li>Diffusion model: an AI model that starts from random noise and gradually removes it to create an image.</li>
+<li>Oversampling: adding to the scarcer class so that it is better represented.</li>
+<li>Data leakage: information meant for testing leaking into the training side.</li>
+<li>Optical inspection: inspection done with a camera.</li>
+<li>False positive: a good part wrongly judged as defective; a false alarm.</li>
+<li>False negative: a defect wrongly judged as normal; a missed defect.</li>
+<li>Image segmentation: dividing an image into regions, such as the area of a defect.</li>
+<li>Benchmark: a test or dataset used to compare methods under the same conditions.</li>
+</ul></article></main><footer><p>A personal manufacturing-AI knowledge archive run by an individual, sianism. Not a company site or a news outlet. Each post is kept here in Korean and English.</p><p>I work at INTERX, a manufacturing AI company, and this post is my personal summary.</p><p><a href="/feed.xml">Atom feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/Sungsiwon">GitHub</a></p></footer></body></html>
