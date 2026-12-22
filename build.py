@@ -36,7 +36,7 @@ POSTS = [  # newest first
             "desc": "When defects are rare, start from normal data, use the few defect samples carefully, and evaluate on real production data with missed defects and false alarms reported separately.",
             "summary": "Five approaches compared: anomaly detection from normal data, data augmentation, synthetic defect generation, few-shot learning, and active or semi-supervised labeling. Plus how to collect labels, three validation rules, FAQ, and glossary."},
      "keywords": ["불량데이터", "이상탐지", "비지도학습", "데이터증강", "합성데이터", "능동학습", "few defect data", "industrial anomaly detection", "synthetic defects", "active learning"],
-     "channels": {}},
+     "channels": {"naver": "https://blog.naver.com/sangza40/224527376691"}},
     {"slug": "2027-manufacturing-ai-policy", "date": "2026-12-21",
      "ko": {"title": "2027 제조 AI 정부정책·지원사업, 무엇이 달라지나: 2027 예산과 스마트공장 구축지원사업 공고 제2026-637호 정리 (비교표 + 지원한도표 + 1/6 마감 전 체크리스트 + FAQ 6문항)",
             "desc": "2027년 제조 AI 정부정책·지원사업 변화를 정리합니다. 2027년도 예산(총지출 825조 원), 산업통상부 제조 AI전환(M.AX) 및 메가프로젝트 예산, 중기부 스마트공장 공고 제2026-637호의 통합공고·단일 신청·AAS 표준 변화, 유형별 지원한도, 2027-01-06 17:00 마감 전 체크리스트, FAQ 6문항.",

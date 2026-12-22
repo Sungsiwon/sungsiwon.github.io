@@ -96,7 +96,7 @@ Public datasets can be useful for practicing these methods.
 
 But some carry non-commercial licenses, so check the terms of use (for example, MVTec AD is licensed under CC BY-NC-SA 4.0).
 
-The original Korean post: {NAVER_URL}
+The original Korean post: https://blog.naver.com/sangza40/224527376691
 
 ## Sources
 - Bergmann, Fauser, Sattlegger, Steger, "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection," CVPR 2019: https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html
